@@ -1,5 +1,7 @@
 # TODO — calidad
 
+- 2026-12-16 — Adaptadas las pruebas de portada, rutas, teclado, temas y axe a la espiral y su lista sin WebGL, JS o movimiento. Skills: `accessibility`, `web-design-guidelines`.
+
 > Incremental: arranca con el scaffold y se completa cuando los demás entregan.
 
 ## Herramientas base (tras `arquitecto`)

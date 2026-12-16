@@ -13,6 +13,10 @@ for (const theme of themes) {
         await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
         await page.goto(route);
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+        if (route === '/') {
+          await expect(page.locator('.spiral canvas')).toBeHidden();
+          await expect(page.locator('.covers article').first()).toBeVisible();
+        }
         const results = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
           .analyze();

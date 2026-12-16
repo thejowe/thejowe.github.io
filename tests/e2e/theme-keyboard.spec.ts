@@ -10,6 +10,7 @@ test.describe('tema', () => {
     page,
   }) => {
     await page.goto('/');
+    await expect(page.locator('.masthead [data-theme-toggle]')).toBeVisible();
     expect(await page.locator('html').getAttribute('data-theme')).toBeNull();
     await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
     await expect(toggle(page)).toHaveAccessibleName('Tema amanecer');
@@ -66,7 +67,6 @@ test.describe('tema', () => {
 });
 
 test.describe('teclado', () => {
-  // La intro (movimiento permitido) tiene su propio spec: aquí se prueba la home plana.
   test.use({ reducedMotion: 'reduce' });
 
   test('el toggle se activa con Enter y Espacio', async ({ page }) => {

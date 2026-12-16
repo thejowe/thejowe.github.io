@@ -1,66 +1,70 @@
-import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
 
-// WebGL por software para que la escena PS2 arranque en Chromium sin GPU.
-const GL_ARGS = [
-  '--use-gl=angle',
-  '--use-angle=swiftshader',
-  '--enable-unsafe-swiftshader',
-  '--ignore-gpu-blocklist',
-];
+async function expectList(page: Page) {
+  await expect(page.locator('.spiral canvas')).toBeHidden();
+  await expect(page.locator('.project-index')).toBeHidden();
+  const articles = page.locator('.covers article');
+  await expect(articles.first().getByRole('link')).toBeVisible();
+  await expect(page.locator('.covers article:visible')).toHaveCount(await articles.count());
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
+}
 
-test.use({ launchOptions: { args: GL_ARGS } });
-
-test.describe('intro obligatoria', () => {
-  test.use({ reducedMotion: 'no-preference' });
-
-  test('bloquea la página, no ofrece saltarla y se libera al completarla', async ({ page }) => {
+test.describe('lista sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+  test('todos los proyectos tienen enlaces HTML', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('html')).toHaveClass(/intro-ready/, { timeout: 30_000 });
-
-    // Sin botón de saltar y sin acceso a la cabecera por teclado mientras dura.
-    await expect(page.getByRole('button', { name: /saltar intro/i })).toHaveCount(0);
-    await expect(page.locator('body > header a').first()).toHaveAttribute('tabindex', '-1');
-    await expect(page.locator('[data-intro]')).toBeVisible();
-
-    // Recorrido completo: hasta el final del tramo.
-    await page.evaluate(() => {
-      const top =
-        document.getElementById('hero-title')!.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top, behavior: 'instant' });
-    });
-    await expect(page.locator('[data-intro]')).toBeHidden({ timeout: 15_000 });
-    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
-    await expect(page.locator('body > header a').first()).not.toHaveAttribute('tabindex', '-1');
-
-    // Una sola pasada: al subir no vuelve la animación y se llega a la cabecera.
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await expect(page.locator('[data-intro]')).toBeHidden();
-    await expect(page.locator('[data-intro-runway]')).toBeHidden();
-    await expect(page.getByRole('link', { name: 'Proyectos', exact: true })).toBeInViewport();
-
-    // Navegar a otra página y volver a Inicio no repite la intro en la misma pestaña.
-    await page.getByRole('link', { name: 'Proyectos', exact: true }).click();
-    await expect(page).toHaveURL(/\/proyectos/);
-    await page.getByRole('link', { name: 'Inicio', exact: true }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('html')).not.toHaveClass(/intro-on/);
-    await expect(page.locator('[data-intro]')).toBeHidden();
-
-    // Recargar la página sí reinicia la intro.
-    await page.reload();
-    await expect(page.locator('html')).toHaveClass(/intro-on/);
-    await expect(page.locator('html')).toHaveClass(/intro-ready/, { timeout: 30_000 });
-    await expect(page.locator('[data-intro]')).toBeVisible();
+    await expectList(page);
   });
 });
 
-test.describe('intro con reduced-motion', () => {
-  test.use({ reducedMotion: 'reduce' });
+test.use({
+  reducedMotion: 'no-preference',
+  launchOptions: {
+    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  },
+});
 
-  test('no existe y el hero queda directo', async ({ page }) => {
+test.describe('espiral', () => {
+
+  test('sin WebGL conserva la lista y no descarga la escena', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null });
+    });
     await page.goto('/');
-    await expect(page.locator('[data-intro]')).toBeHidden();
-    await expect(page.locator('[data-intro-runway]')).toBeHidden();
-    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+    await expect(page.locator('.utilities time')).toHaveText(/\(BCN\) \d\d:\d\d/);
+    await page.evaluate(() => new Promise<void>((resolve) => requestIdleCallback(() => resolve())));
+    await expectList(page);
+    expect(await page.evaluate(() => performance.getEntriesByType('resource').some(({ name }) => name.includes('spiral-scene')))).toBe(false);
+  });
+
+  test('teclado e índice alcanzan las portadas; reducir movimiento recupera la lista', async ({ page }) => {
+    test.setTimeout(90000);
+    await page.goto('/');
+    await expect(page.locator('.interactive canvas')).toBeVisible({ timeout: 30000 });
+    const advance = page.locator('.advance');
+    const rows = page.locator('.project-index button');
+    const articles = page.locator('.covers article');
+    await expect(advance).toBeVisible();
+    await expect(page.locator('.covers article:visible')).toHaveCount(0);
+    await page.keyboard.press('ArrowDown');
+    await expect(articles.first()).toBeVisible({ timeout: 15000 });
+    await expect(articles.first().getByRole('link')).toHaveAttribute('href', '/proyectos/lockin');
+    await expect(rows.first()).toHaveAttribute('aria-current', 'true');
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(results.violations.map(({ id }) => id)).toEqual([]);
+    if ((await rows.count()) > 1) {
+      await page.keyboard.press('PageDown');
+      await expect(articles.nth(1)).toBeVisible({ timeout: 15000 });
+      await page.keyboard.press('PageUp');
+      await expect(articles.first()).toBeVisible({ timeout: 15000 });
+    }
+    await page.keyboard.press('ArrowUp');
+    await expect(advance).toBeVisible({ timeout: 15000 });
+    await rows.last().click();
+    await expect(articles.last()).toBeVisible({ timeout: 15000 });
+    await expect(rows.last()).toHaveAttribute('aria-current', 'true');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expectList(page);
   });
 });

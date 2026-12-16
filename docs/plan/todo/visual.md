@@ -1,5 +1,7 @@
 # TODO — visual
 
+- 2026-12-16 — Portada espiral en lugar de Hero/Intro, carteles procedurales y dos temas. Skills: `ui-taste`, `motion-doctrine`, `web-design-guidelines`, `accessibility`.
+
 > Depende de `arquitecto` (layout) y de **D2** (dirección estética). Mock/dirección aprobada por el usuario antes de pulir detalles.
 
 ## Dirección

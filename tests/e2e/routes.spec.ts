@@ -2,6 +2,18 @@ import { expect, test } from '@playwright/test';
 
 const routes = ['/', '/sobre-mi', '/contacto'];
 
+test('portada sin HUD, con índice de proyectos reales y navegación', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('thejowe');
+  await expect(page.locator('.masthead nav a')).toHaveText(['Proyectos', 'Sobre mí', 'Contacto']);
+  await expect(page.getByRole('contentinfo')).toHaveCount(0);
+  const links = page.locator('#contenido article a');
+  await expect(links.first()).toHaveAttribute('href', '/proyectos/lockin');
+  for (const link of (await links.all()).slice(1)) {
+    await expect(link).toHaveAttribute('href', /^https:\/\/github\.com\//);
+  }
+});
+
 for (const route of routes) {
   test(`${route} responde 200 y tiene title y description`, async ({ page }) => {
     const res = await page.goto(route);

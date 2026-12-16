@@ -25,5 +25,7 @@ Marca aquí el resumen; el detalle vive en `docs/plan/todo/<bloque>.md`.
 
 ## Registro de cambios
 
+- 2026-12-16 — Portada [Espiral de proyectos](DISENO-ESPIRAL.md): hélice 3D con datos reales, navegación por teclado, lista accesible y pruebas E2E.
+
 - 2026-11-07 — arquitecto: scaffold Astro 7 + layout + rutas shell + contratos `Project`/`site` congelados; build y check en verde. Pendiente `codex review` y commit.
 - 2026-11-07 — Plan inicial creado (Claude): CONCEPTO, PLAN, TODO por bloque, 6 agentes + `comprobador`, skill `pilar` del proyecto.

@@ -1,5 +1,7 @@
 # TODO — arquitecto
 
+- 2026-12-16 — La home usa `Base bare` con cabecera propia, metadatos comunes y datos de GitHub solo en build. Skills: `astro`, `seo-audit`.
+
 > Bloquea al resto. Al terminar, el contrato `src/types/project.ts` y `src/config/site.ts` queda **congelado**: cambios solo avisando.
 
 ## Repo y proyecto base

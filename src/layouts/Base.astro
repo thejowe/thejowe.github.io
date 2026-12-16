@@ -14,9 +14,10 @@ interface Props {
   description?: string;
   /** Excluye la página de los buscadores. */
   noindex?: boolean;
+  bare?: boolean;
 }
 
-const { title, description = site.description, noindex = false } = Astro.props;
+const { title, description = site.description, noindex = false, bare = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
 const personName = site.name ?? site.githubUser;
@@ -69,15 +70,15 @@ const isCurrent = (path: string) =>
     <meta name="theme-color" content="#060b12" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/wisp-pixel.woff2" as="font" type="font/woff2" crossorigin />
+    {!bare && <link rel="preload" href="/fonts/wisp-pixel.woff2" as="font" type="font/woff2" crossorigin />}
     <slot name="head" />
   </head>
-  <body>
-    <Sky />
+  <body class:list={{ bare }}>
+    {!bare && <Sky />}
     <a class="skip-link px-btn" href="#contenido">
       Saltar al contenido
     </a>
-    <header class="hud px-box px-box--lift">
+    {bare ? <slot name="header" /> : <header class="hud px-box px-box--lift">
       <a href={`${base}/`} class="site-name">
         <span class="wisp">
           <Sprite name="wisp" />
@@ -96,10 +97,10 @@ const isCurrent = (path: string) =>
         </ul>
       </nav>
       <ThemeToggle />
-    </header>
+    </header>}
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
   </body>
 </html>
