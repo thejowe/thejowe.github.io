@@ -141,3 +141,4 @@ Pendiente del usuario/dispositivo real: fps y TBT con GPU y CPU móvil reales (a
 - Verificado: check/lint/format/unit/e2e (37)/links, 375/768/1440 × Noche/Amanecer sin scroll horizontal ni errores de consola. Pendiente: Lighthouse de la nueva home y pasada del `comprobador` con la UI completa.
 - Fuera de alcance tocado: `package.json` (opentype.js, wawoff2, script `build:font`), `scripts/pixel-font/`, `tests/e2e/theme-keyboard.spec.ts`, `.prettierignore`/`eslint.config.js` (ignorar `skills-propias/`), `src/layouts/Base.astro`.
 - Nueva skill portable `visual-craft` en `skills-propias/` (instalada también en `~/.claude/skills`).
+- Portada espiral revisada con Astro, ui-taste, motion-doctrine, web-design-guidelines y accessibility. La evidencia de los cuatro estados visuales está en `tests/artifacts/local/espiral2/`.

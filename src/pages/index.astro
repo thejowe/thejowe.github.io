@@ -1,66 +1,121 @@
 ---
 import Base from '../layouts/Base.astro';
-import ThemeToggle from '../components/ui/ThemeToggle.astro';
-import { site } from '../config/site';
-import { excludedRepos, getFeatured, repoName } from '../data/projects';
-import { getGithubSnapshot, otherRepos } from '../lib/github';
 import '../styles/spiral.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const featured = getFeatured();
-const snapshot = await getGithubSnapshot(site.githubUser);
-const repos = otherRepos(snapshot.repos, featured.flatMap(project => [project.slug, repoName(project)]), excludedRepos);
+const role = 'Diseño y desarrollo';
 const items = [
-  ...featured.map(project => ({
-    ...project,
-    href: `${base}/proyectos/${project.slug}`,
-  })),
-  ...repos.map(repo => ({
-    slug: repo.name,
-    title: repo.name,
-    year: repo.pushedAt?.slice(0, 4),
-    role: 'Repositorio público',
-    stack: repo.languages.length ? repo.languages : [repo.language].filter(Boolean),
-    href: repo.url,
-  })),
+  {
+    name: 'Cofounder',
+    slug: 'cofounder',
+    title: 'cofounder · Encuentra con quién fundar',
+    description:
+      'Desliza perfiles de personas que quieren empezar algo, haz match cuando el interés es mutuo y conversa para ver si encajáis como cofundadores.',
+    href: 'https://getcofounder.app/',
+    role,
+    year: '2026',
+  },
+  {
+    name: 'CoStriver',
+    slug: 'costriver',
+    title: 'CoStriver | Screenless AI mentor for your desk',
+    description:
+      'CoStriver is a screenless AI mentor for your desk. Press the dial and talk to plan priorities, capture ideas and review progress.',
+    href: 'https://costriver.com/',
+    role: 'Web',
+    year: null,
+  },
 ];
-const number = (index: number) => String(index).padStart(2, '0');
+const image = (slug: string) => `${base}/img/spiral/${slug}.webp`;
 ---
 
 <Base bare>
   <header slot="header" class="masthead">
     <div class="identity">
-      <h1><a href={`${base}/`}>thejowe<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0v40M0 20h40M10 2.68l20 34.64M2.68 10l34.64 20M2.68 30l34.64-20M10 37.32L30 2.68" stroke="currentColor" stroke-width="4.5" /></svg></a></h1>
-      {site.tagline && <p>{site.tagline}</p>}
+      <span aria-hidden="true" class="ghost-year">
+        2026
+      </span>
+      Thejowe ©2026
+      <br />
+      {role}
+      <br />
+      Trabajando en todo el mundo
     </div>
     <nav aria-label="Principal">
-      <a href={`${base}/proyectos`}>Proyectos</a>
+      <a href={`${base}/proyectos`}>[Proyectos]</a>
       <a href={`${base}/sobre-mi`}>Sobre mí</a>
       <a href={`${base}/contacto`}>Contacto</a>
     </nav>
     <div class="utilities">
       <time hidden></time>
-      <ThemeToggle />
-      <a class="talk" href={`${base}/contacto`}>Hablemos <span aria-hidden="true">↗</span></a>
+      <a class="talk" href={`${base}/contacto`}>
+        Hablemos
+      </a>
     </div>
   </header>
   <section class="spiral" aria-label="Proyectos">
+    <h1 class="sr-only">thejowe</h1>
     <canvas aria-hidden="true" hidden></canvas>
+    <div class="intro-caption" hidden>
+      Thejowe ©2026
+      <br />
+      {role}
+      <br />
+      Barcelona
+    </div>
     <ol class="project-index" hidden>
-      {items.map((item, index) => <li><button type="button">{number(index + 1)}. {item.title}</button></li>)}
-    </ol>
-    <div class="covers" aria-live="polite" aria-atomic="true">
       {items.map((item, index) => (
-        <article data-slug={item.slug}>
-          <span class="ordinal">{number(index + 1)} / {number(items.length)}</span>
+        <li>
+          <button type="button">
+            <img src={image(item.slug)} alt="" width="34" height="21" />
+            <span>
+              0{index + 1}. {item.name}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <div class="covers" aria-live="polite">
+      {items.map((item, index) => (
+        <article>
+          <img
+            class="preview"
+            src={image(item.slug)}
+            alt={`Portada de ${item.name}`}
+            width="1440"
+            height="900"
+          />
           <h2>{item.title}</h2>
-          <p>{item.role}{item.year && <> · <span class="year">{item.year}</span></>}</p>
-          <p class="stack">{item.stack.join(' / ')}</p>
-          <a href={item.href}>Ver proyecto <span aria-hidden="true">↗</span><span class="sr-only">: {item.title}</span></a>
+          <p class="description" lang={index === 1 ? 'en' : 'es'}>
+            {item.description}
+          </p>
+          <span class="ordinal">0{index + 1} / 02</span>
+          <a href={item.href} target="_blank" rel="noopener">
+            Ver proyecto <span aria-hidden="true">↗</span>
+            <span class="sr-only"> · {item.name} (nueva pestaña)</span>
+          </a>
+          <dl>
+            <div>
+              <dt>Cliente</dt>
+              <dd>{item.name}</dd>
+            </div>
+            <div>
+              <dt>Rol</dt>
+              <dd>{item.role}</dd>
+            </div>
+            {item.year && (
+              <div>
+                <dt>Año</dt>
+                <dd>{item.year}</dd>
+              </div>
+            )}
+          </dl>
         </article>
       ))}
     </div>
-    <button class="advance" type="button" hidden>Desplázate <span aria-hidden="true">↓</span></button>
+    <button class="advance" type="button" hidden>
+      Desplázate ↓
+    </button>
   </section>
   <script>
     import { startSpiral } from '../components/sections/spiral';

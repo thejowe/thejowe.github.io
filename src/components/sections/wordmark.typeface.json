@@ -1,0 +1,61 @@
+{
+  "familyName": "Portfolio Glass",
+  "resolution": 1000,
+  "ascender": 970,
+  "descender": -250,
+  "underlinePosition": 0,
+  "underlineThickness": 1,
+  "boundingBox": {
+    "xMin": 0,
+    "xMax": 1000,
+    "yMin": -250,
+    "yMax": 970
+  },
+  "glyphs": {
+    "t": {
+      "ha": 377,
+      "x_min": 17,
+      "x_max": 354,
+      "o": "m 284 -9 l 284 -9 q 161 30 199 -9 q 122 141 122 68 l 122 141 l 122 629 l 202 659 l 202 142 q 224 79 202 99 q 296 59 246 59 l 296 59 q 331 62 316 59 q 354 68 345 64 l 354 68 l 354 0 q 326 -6 344 -4 q 284 -9 307 -9 z m 354 442 l 17 442 l 17 510 l 354 510 l 354 442 z"
+    },
+    "h": {
+      "ha": 599,
+      "x_min": 80,
+      "x_max": 525,
+      "o": "m 160 0 l 80 0 l 80 720 l 160 720 l 160 0 z m 525 0 l 445 0 l 445 334 q 416 421 445 392 q 330 450 387 450 l 330 450 q 242 428 280 450 q 182 367 203 406 q 160 276 160 328 l 160 276 l 147 397 q 227 487 173 454 q 348 520 280 520 l 348 520 q 477 475 428 520 q 525 355 525 429 l 525 355 l 525 0 z"
+    },
+    "e": {
+      "ha": 564,
+      "x_min": 40,
+      "x_max": 524,
+      "o": "m 289 -10 l 289 -10 q 160 25 216 -10 q 72 119 104 59 q 40 257 40 179 l 40 257 q 72 395 40 335 q 160 487 103 454 q 291 520 217 520 l 291 520 q 415 489 362 520 q 496 402 467 458 q 524 270 524 346 l 524 270 q 524 251 524 260 q 521 231 523 242 l 521 231 l 100 231 l 100 298 l 472 298 l 446 261 q 406 403 446 353 q 291 452 365 452 l 291 452 q 169 400 215 452 q 122 258 122 347 l 122 258 q 169 113 122 167 q 293 58 215 58 l 293 58 q 379 80 342 58 q 433 141 416 101 l 433 141 l 509 141 q 426 31 484 71 q 289 -10 367 -10 z"
+    },
+    "j": {
+      "ha": 240,
+      "x_min": -35,
+      "x_max": 166,
+      "o": "m 16 -215 l 16 -215 q -15 -213 -3 -215 q -35 -208 -27 -211 l -35 -208 l -35 -145 q -15 -149 -28 -147 q 11 -151 -3 -151 l 11 -151 q 65 -134 50 -151 q 80 -83 80 -117 l 80 -83 l 80 510 l 160 510 l 160 -87 q 126 -182 160 -149 q 16 -215 92 -215 z m 166 626 l 74 626 l 74 720 l 166 720 l 166 626 z"
+    },
+    "o": {
+      "ha": 584,
+      "x_min": 40,
+      "x_max": 544,
+      "o": "m 292 -10 l 292 -10 q 160 25 217 -10 q 72 121 103 60 q 40 257 40 181 l 40 257 q 72 393 40 334 q 161 486 104 452 q 292 520 217 520 l 292 520 q 425 486 368 520 q 513 393 481 452 q 544 257 544 334 l 544 257 q 513 121 544 181 q 425 25 481 60 q 292 -10 368 -10 z m 292 58 l 292 58 q 382 84 344 58 q 441 154 420 109 q 462 258 462 199 l 462 258 q 416 399 462 346 q 292 452 369 452 l 292 452 q 169 399 216 452 q 122 258 122 346 l 122 258 q 143 154 122 199 q 203 84 164 109 q 292 58 241 58 z"
+    },
+    "w": {
+      "ha": 767,
+      "x_min": 28,
+      "x_max": 739,
+      "o": "m 249 0 l 184 0 l 28 510 l 109 510 l 229 73 l 209 73 l 353 510 l 418 510 l 563 73 l 543 73 l 662 510 l 739 510 l 583 0 l 518 0 l 374 427 l 395 427 l 249 0 z"
+    },
+    "©": {
+      "ha": 850,
+      "x_min": 50,
+      "x_max": 800,
+      "o": "m 425 -15 l 425 -15 q 279 14 347 -15 q 160 95 211 43 q 79 214 108 146 q 50 360 50 282 l 50 360 q 79 506 50 438 q 160 626 108 574 q 279 706 211 677 q 425 735 347 735 l 425 735 q 571 706 503 735 q 691 626 639 677 q 771 506 742 574 q 800 360 800 438 l 800 360 q 771 214 800 282 q 691 95 742 146 q 571 14 639 43 q 425 -15 503 -15 z m 425 23 l 425 23 q 555 50 494 23 q 662 123 616 76 q 734 230 708 169 q 760 360 760 291 l 760 360 q 734 490 760 429 q 662 598 708 551 q 555 671 616 644 q 425 697 494 697 l 425 697 q 295 671 356 697 q 188 598 234 644 q 116 490 142 551 q 90 360 90 429 l 90 360 q 116 230 90 291 q 188 123 142 169 q 295 50 234 76 q 425 23 356 23 z m 427 140 l 427 140 q 322 169 368 140 q 250 247 276 197 q 224 360 224 296 l 224 360 q 250 474 224 424 q 322 552 276 523 q 426 580 368 580 l 426 580 q 548 537 498 580 q 607 422 597 493 l 607 422 l 558 422 q 516 506 551 475 q 427 536 481 536 l 427 536 q 316 487 358 536 q 274 360 274 438 l 274 360 q 316 233 274 281 q 426 184 358 184 l 426 184 q 517 215 482 184 q 559 298 552 246 l 559 298 l 608 298 q 549 183 598 226 q 427 140 500 140 z"
+    }
+  },
+  "original_font_information": {
+    "license": "Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded, \nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n"
+  }
+}

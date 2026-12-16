@@ -4,14 +4,14 @@ import type { createScene } from './spiral-scene';
 
 function showClock() {
   const clock = document.querySelector<HTMLTimeElement>('.utilities time')!;
-  const format = new Intl.DateTimeFormat('es-ES', {
+  const format = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Europe/Madrid',
     hour: '2-digit',
     minute: '2-digit',
   });
   function tick() {
-    clock.dateTime = format.format(new Date());
-    clock.textContent = `(BCN) ${clock.dateTime}`;
+    clock.dateTime = new Date().toISOString();
+    clock.textContent = `(BCN) ${format.format(new Date())}`;
   }
   tick();
   clock.hidden = false;
@@ -28,8 +28,7 @@ export function startSpiral() {
   const list = root.querySelector<HTMLOListElement>('.project-index')!;
   const buttons = Array.from(list.querySelectorAll('button'));
   const next = root.querySelector<HTMLButtonElement>('.advance')!;
-  const brand = document.querySelector<HTMLElement>('.identity h1')!;
-  const word = brand.querySelector('a')!;
+  const caption = root.querySelector<HTMLElement>('.intro-caption')!;
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const events = new AbortController();
@@ -38,18 +37,14 @@ export function startSpiral() {
     let timeline: gsap.core.Timeline | undefined;
     const state = { progress: 0 };
     let active = -1;
-    let scale = 1;
-    let left = 0;
-    let top = 0;
-
     function update() {
       const progress = state.progress;
-      const intro = 1 - gsap.parseEase('power2.out')(Math.min(progress / 0.8, 1));
-      word.style.transform = `translate(${left * intro}px, ${top * intro}px) scale(${1 + (scale - 1) * intro})`;
+      root.classList.toggle('intro', progress < 0.45);
+      caption.hidden = progress >= 0.45;
+      caption.style.opacity = String(Math.max(0, 1 - progress / 0.45));
       const stop = Math.round(progress);
-      const current = Math.abs(progress - stop) < 0.14 ? stop : -1;
-      if (current !== active) {
-        active = current;
+      if (stop !== active) {
+        active = stop;
         next.hidden = active !== 0;
         articles.forEach((article, index) => {
           article.hidden = active !== index + 1;
@@ -63,10 +58,6 @@ export function startSpiral() {
     }
 
     function resize() {
-      const slot = brand.getBoundingClientRect();
-      scale = Math.min((innerWidth * (innerWidth < 700 ? 0.86 : 0.56)) / slot.width, (innerHeight * 0.25) / slot.height);
-      left = (innerWidth - slot.width * scale) / 2 - slot.left;
-      top = (innerHeight - slot.height * scale) / 2 - slot.top;
       scene?.resize();
       update();
     }
@@ -78,13 +69,14 @@ export function startSpiral() {
     }
 
     function reset() {
+      if (signal.aborted) return;
       events.abort();
       timeline?.scrollTrigger?.kill();
       timeline?.kill();
       scene?.dispose();
-      root.classList.remove('interactive');
+      root.classList.remove('interactive', 'intro');
       root.style.removeProperty('height');
-      word.style.removeProperty('transform');
+      caption.hidden = true;
       canvas.hidden = list.hidden = next.hidden = true;
       articles.forEach((article) => (article.hidden = false));
     }
@@ -96,36 +88,63 @@ export function startSpiral() {
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       const { createScene } = await import('./spiral-scene');
       if (signal.aborted) return;
-      scene = createScene(canvas, articles);
+      const images = articles.map((article) => article.querySelector('img')!);
+      await Promise.all(images.map((image) => image.decode()));
+      if (signal.aborted) return;
+      scene = createScene(canvas, images);
       root.classList.add('interactive');
       root.style.height = `${(count + 1) * 100}vh`;
       canvas.hidden = list.hidden = false;
       resize();
-      timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: root,
-          start: 0,
-          end: 'max',
-          scrub: 0.28,
-          snap: {
-            snapTo: 1 / count,
-            inertia: false,
-            delay: 0.2,
-            duration: { min: 0.18, max: 0.48 },
-            ease: 'power2.inOut',
+      timeline = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: root,
+            start: 0,
+            end: 'max',
+            scrub: 0.28,
+            snap: {
+              snapTo: 1 / count,
+              inertia: false,
+              delay: 0.2,
+              duration: { min: 0.18, max: 0.48 },
+              ease: 'power2.inOut',
+            },
           },
-        },
-      }).to(state, { progress: count, duration: count, ease: 'none', onUpdate: update });
+        })
+        .to(state, { progress: count, duration: count, ease: 'none', onUpdate: update });
       ScrollTrigger.refresh();
-      buttons.forEach((button, index) => button.addEventListener('click', () => jump(index + 1), { signal }));
+      buttons.forEach((button, index) =>
+        button.addEventListener('click', () => jump(index + 1), { signal }),
+      );
       next.addEventListener('click', () => jump(1), { signal });
-      window.addEventListener('keydown', (event) => {
-        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        const down = event.key === 'ArrowDown' || event.key === 'PageDown';
-        if (!down && event.key !== 'ArrowUp' && event.key !== 'PageUp') return;
-        event.preventDefault();
-        jump(Math.round(state.progress) + (down ? 1 : -1));
-      }, { signal });
+      // Clic en la cinta: abre la web del proyecto activo (en la intro, entra al primero).
+      canvas.addEventListener(
+        'click',
+        () => {
+          if (active < 1) jump(1);
+          else articles[active - 1]?.querySelector('a')?.click();
+        },
+        { signal },
+      );
+      window.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          const down =
+            event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === 'PageDown';
+          if (
+            !down &&
+            event.key !== 'ArrowUp' &&
+            event.key !== 'ArrowLeft' &&
+            event.key !== 'PageUp'
+          )
+            return;
+          event.preventDefault();
+          jump(Math.round(state.progress) + (down ? 1 : -1));
+        },
+        { signal },
+      );
       canvas.addEventListener('webglcontextlost', reset, { signal });
       window.addEventListener('resize', resize, { signal });
       document.addEventListener('visibilitychange', update, { signal });

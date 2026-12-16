@@ -9,8 +9,8 @@ test.describe('tema', () => {
   test('Noche por defecto; el toggle alterna a Amanecer, actualiza aria-pressed y persiste', async ({
     page,
   }) => {
-    await page.goto('/');
-    await expect(page.locator('.masthead [data-theme-toggle]')).toBeVisible();
+    await page.goto('/sobre-mi');
+    await expect(page.locator('.hud [data-theme-toggle]')).toBeVisible();
     expect(await page.locator('html').getAttribute('data-theme')).toBeNull();
     await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
     await expect(toggle(page)).toHaveAccessibleName('Tema amanecer');
@@ -31,7 +31,7 @@ test.describe('tema', () => {
   });
 
   test('el tema persiste al navegar a otra página', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/sobre-mi');
     await toggle(page).click();
     await page.getByRole('link', { name: 'Contacto' }).first().click();
     await expect(page).toHaveURL(/\/contacto/);
@@ -52,7 +52,7 @@ test.describe('tema', () => {
       });
       obs.observe(document, { childList: true, subtree: true });
     });
-    await page.goto('/');
+    await page.goto('/sobre-mi');
     const atBody = await page.evaluate(
       () => (window as unknown as { __themeAtBody?: string | null }).__themeAtBody,
     );
@@ -61,7 +61,7 @@ test.describe('tema', () => {
 
   test('un valor inválido en localStorage se ignora', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('theme', 'rosa'));
-    await page.goto('/');
+    await page.goto('/sobre-mi');
     expect(await page.locator('html').getAttribute('data-theme')).toBeNull();
   });
 });
@@ -70,7 +70,7 @@ test.describe('teclado', () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('el toggle se activa con Enter y Espacio', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/sobre-mi');
     await toggle(page).focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
