@@ -1,5 +1,7 @@
 # TODO — visual
 
+- [x] 2026-12-25 · La miniatura y la vista de Cofounder comparten una captura de 1440 × 900 de la portada negra con el móvil a la izquierda. Revisión visual con `ui-taste` y `web-design-guidelines`.
+
 - 2026-12-16 — Portada espiral en lugar de Hero/Intro, carteles procedurales y dos temas. Skills: `ui-taste`, `motion-doctrine`, `web-design-guidelines`, `accessibility`.
 
 > Depende de `arquitecto` (layout) y de **D2** (dirección estética). Mock/dirección aprobada por el usuario antes de pulir detalles.

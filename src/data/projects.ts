@@ -20,7 +20,7 @@ export const projects: Project[] = [
     ],
     role: 'Diseño y desarrollo',
     stack: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
-    demo: 'https://thejowe.github.io/cofounder-web/',
+    demo: 'https://getcofounder.app/',
     visibility: 'public',
     featured: true,
     order: 1,

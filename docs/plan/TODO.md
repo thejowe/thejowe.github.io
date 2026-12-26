@@ -1,5 +1,9 @@
 # TODO maestro — Portfolio web
 
+## 2026-12-25 · Portada de Cofounder
+
+- [x] Actualizadas la imagen de [Cofounder](todo/visual.md) en la espiral y la [demo del proyecto](todo/proyectos.md) con la portada de [getcofounder.app](https://getcofounder.app/).
+
 ## ▶ Al retomar (2026-11-07): plan creado, código sin empezar
 
 **Estado:** solo existe el plan (`docs/plan/`), los agentes (`.claude/agents/`) y la skill `pilar`. Directorio sin `git init`, sin scaffold, sin repo remoto. Nada publicado.
