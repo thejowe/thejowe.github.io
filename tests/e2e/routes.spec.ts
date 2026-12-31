@@ -8,7 +8,7 @@ test('portada sin HUD, con índice de proyectos reales y navegación', async ({ 
   await expect(page.locator('.masthead nav a')).toHaveText(['[Proyectos]', 'Sobre mí', 'Contacto']);
   await expect(page.getByRole('contentinfo')).toHaveCount(0);
   const links = page.locator('#contenido article a');
-  await expect(links).toHaveCount(2);
+  await expect(links).toHaveCount(3);
   await expect(links.first()).toHaveAttribute('href', 'https://getcofounder.app/');
   await expect(links.last()).toHaveAttribute('href', 'https://costriver.com/');
   for (const link of await links.all()) {

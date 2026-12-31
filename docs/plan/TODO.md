@@ -1,5 +1,9 @@
 # TODO maestro — Portfolio web
 
+## 2026-12-31 · SecondThought en el portfolio
+
+- [x] Añadido SecondThought a la espiral y a [Proyectos](todo/proyectos.md); CoStriver figura con el rol de CTO y la ubicación pasa a Lleida. Suite de Playwright y capturas a 1120 × 700 y 375 × 812.
+
 ## 2026-12-25 · Portada de Cofounder
 
 - [x] Actualizadas la imagen de [Cofounder](todo/visual.md) en la espiral y la [demo del proyecto](todo/proyectos.md) con la portada de [getcofounder.app](https://getcofounder.app/).

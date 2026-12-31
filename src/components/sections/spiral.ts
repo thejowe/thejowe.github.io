@@ -11,7 +11,7 @@ function showClock() {
   });
   function tick() {
     clock.dateTime = new Date().toISOString();
-    clock.textContent = `(BCN) ${format.format(new Date())}`;
+    clock.textContent = `(Lleida) ${format.format(new Date())}`;
   }
   tick();
   clock.hidden = false;

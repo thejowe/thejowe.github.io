@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-const routes = ['/', '/proyectos', '/proyectos/lockin', '/sobre-mi', '/contacto'];
+const routes = [
+  '/',
+  '/proyectos',
+  '/proyectos/lockin',
+  '/proyectos/secondthought',
+  '/sobre-mi',
+  '/contacto',
+];
 
 test('title y description son únicos entre páginas', async ({ page }) => {
   const titles: string[] = [];

@@ -27,6 +27,24 @@ export const projects: Project[] = [
     year: 2026,
     status: 'active',
   },
+  {
+    slug: 'secondthought',
+    title: 'SecondThought',
+    summary:
+      'Herramienta de análisis para jugadores de videojuegos FPS: revisa tus jugadas con inteligencia artificial, identifica errores de decisión y propone correcciones.',
+    details: [
+      'Una aplicación de Windows funciona en segundo plano y guarda las jugadas clave. Desde la web también puedes subir un clip.',
+      'Cada análisis clasifica el error con una lista propia de códigos agrupados en ocho bloques, para que puedas reconocer los que repites.',
+    ],
+    role: 'Diseño y desarrollo',
+    stack: ['TypeScript', 'Next.js', 'Supabase', 'Tauri', 'Rust', 'Gemini'],
+    demo: 'https://secondthought.store/',
+    visibility: 'private-showcase',
+    featured: true,
+    order: 2,
+    year: 2026,
+    status: 'active',
+  },
 ];
 
 /**

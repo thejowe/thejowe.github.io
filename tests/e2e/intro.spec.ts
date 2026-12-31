@@ -38,7 +38,7 @@ test.describe('espiral', () => {
       Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null });
     });
     await page.goto('/');
-    await expect(page.locator('.utilities time')).toHaveText(/\(BCN\) \d\d:\d\d/);
+    await expect(page.locator('.utilities time')).toHaveText(/\(Lleida\) \d\d:\d\d/);
     await page.evaluate(() => new Promise<void>((resolve) => requestIdleCallback(() => resolve())));
     await expectList(page);
     expect(
@@ -70,15 +70,17 @@ test.describe('espiral', () => {
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(results.violations.map(({ id }) => id)).toEqual([]);
-    await expect(rows).toHaveCount(2);
+    await expect(rows).toHaveCount(3);
     await page.keyboard.press('PageDown');
     await expect(articles.nth(1)).toBeVisible({ timeout: 15000 });
     await page.keyboard.press('PageUp');
     await expect(articles.first()).toBeVisible({ timeout: 15000 });
     await rows.last().click();
-    await expect(articles.last()).toBeVisible();
+    await expect(articles.last()).toBeVisible({ timeout: 15000 });
     await page.keyboard.press('ArrowLeft');
-    await expect(articles.first()).toBeVisible();
+    await expect(articles.nth(1)).toBeVisible({ timeout: 15000 });
+    await page.keyboard.press('ArrowLeft');
+    await expect(articles.first()).toBeVisible({ timeout: 15000 });
     await page.keyboard.press('ArrowUp');
     await expect(advance).toBeVisible({ timeout: 15000 });
     await page.emulateMedia({ reducedMotion: 'reduce' });

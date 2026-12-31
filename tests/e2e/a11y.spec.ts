@@ -1,7 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const routes = ['/', '/proyectos', '/proyectos/lockin', '/sobre-mi', '/contacto', '/no-existe'];
+const routes = [
+  '/',
+  '/proyectos',
+  '/proyectos/lockin',
+  '/proyectos/secondthought',
+  '/sobre-mi',
+  '/contacto',
+  '/no-existe',
+];
 const themes = ['light', 'dark'] as const;
 
 for (const theme of themes) {

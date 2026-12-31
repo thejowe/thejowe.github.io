@@ -28,16 +28,19 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import typeface from './wordmark.typeface.json';
 
 export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
+  // Cuatro paneles de un cuarto de vuelta; el del medio se repite para cerrar la cinta.
+  // shortcut: solo tres proyectos, repartir los paneles de otra forma al añadir un cuarto.
+  const panels = [images[0], images[1], images[2], images[1]];
   const atlas = document.createElement('canvas');
-  atlas.width = images.length * 1440;
+  atlas.width = panels.length * 1440;
   atlas.height = 900;
   const ctx = atlas.getContext('2d')!;
-  images.forEach((img, i) => ctx.drawImage(img, 1440 * i, 0, 1440, 900));
+  panels.forEach((img, i) => ctx.drawImage(img, 1440 * i, 0, 1440, 900));
   const map = new CanvasTexture(atlas);
   map.colorSpace = SRGBColorSpace;
   map.wrapS = RepeatWrapping;
-  map.repeat.x = -2;
-  map.offset.x = 0.25;
+  map.repeat.x = -1;
+  map.offset.x = 0.625;
   const geometry = new CylinderGeometry(4, 4, 3.93, 192, 1, true);
   const position = geometry.attributes.position;
   for (let i = 0; i < position.count; i++) {
@@ -145,7 +148,7 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
   function draw(progress: number) {
     if (document.hidden) return;
     const approach = MathUtils.smoothstep(progress, 0, 1);
-    const spin = MathUtils.smoothstep(progress, 1, 2);
+    const spin = MathUtils.smoothstep(progress, 1, 2) + MathUtils.smoothstep(progress, 2, 3);
     const mobile = camera.aspect < 0.8;
     camera.fov = MathUtils.lerp(mobile ? 86 : 116, mobile ? 72 : 80, approach);
     camera.position.z = MathUtils.lerp(3.83, mobile ? 1.1 : -0.5, approach);

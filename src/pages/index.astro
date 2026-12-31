@@ -8,10 +8,20 @@ const items = [
   {
     name: 'Cofounder',
     slug: 'cofounder',
-    title: 'cofounder · Encuentra con quién fundar',
+    title: 'Cofounder · Encuentra con quién fundar',
     description:
       'Desliza perfiles de personas que quieren empezar algo, haz match cuando el interés es mutuo y conversa para ver si encajáis como cofundadores.',
     href: 'https://getcofounder.app/',
+    role,
+    year: '2026',
+  },
+  {
+    name: 'SecondThought',
+    slug: 'secondthought',
+    title: 'SecondThought · Entiende tus errores en juegos FPS',
+    description:
+      'Una app de Windows guarda tus jugadas clave en segundo plano y las analiza con inteligencia artificial para identificar errores de decisión y proponer correcciones. También funciona desde la web.',
+    href: 'https://secondthought.store/',
     role,
     year: '2026',
   },
@@ -22,7 +32,7 @@ const items = [
     description:
       'CoStriver is a screenless AI mentor for your desk. Press the dial and talk to plan priorities, capture ideas and review progress.',
     href: 'https://costriver.com/',
-    role: 'Web',
+    role: 'CTO',
     year: null,
   },
 ];
@@ -61,7 +71,7 @@ const image = (slug: string) => `${base}/img/spiral/${slug}.webp`;
       <br />
       {role}
       <br />
-      Barcelona
+      Lleida
     </div>
     <ol class="project-index" hidden>
       {items.map((item, index) => (
@@ -86,17 +96,19 @@ const image = (slug: string) => `${base}/img/spiral/${slug}.webp`;
             height="900"
           />
           <h2>{item.title}</h2>
-          <p class="description" lang={index === 1 ? 'en' : 'es'}>
+          <p class="description" lang={item.slug === 'costriver' ? 'en' : 'es'}>
             {item.description}
           </p>
-          <span class="ordinal">0{index + 1} / 02</span>
+          <span class="ordinal">
+            0{index + 1} / 0{items.length}
+          </span>
           <a href={item.href} target="_blank" rel="noopener">
             Ver proyecto <span aria-hidden="true">↗</span>
             <span class="sr-only"> · {item.name} (nueva pestaña)</span>
           </a>
           <dl>
             <div>
-              <dt>Cliente</dt>
+              <dt>Proyecto</dt>
               <dd>{item.name}</dd>
             </div>
             <div>
