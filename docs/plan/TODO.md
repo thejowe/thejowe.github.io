@@ -1,5 +1,9 @@
 # TODO maestro — Portfolio web
 
+## 2026-12-31 · Portadas de SecondThought y Cofounder
+
+- [x] Actualizadas las [dos imágenes](todo/visual.md) con las webs publicadas.
+
 ## 2026-12-31 · Páginas interiores con el diseño de la portada
 
 - [x] Sobre mí, Contacto, Proyectos, fichas y 404 usan el diseño de [DISENO-ESPIRAL.md](DISENO-ESPIRAL.md). Retirados el pixel art, sus fuentes y el selector de tema.
