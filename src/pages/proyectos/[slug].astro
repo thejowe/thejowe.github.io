@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../config/site';
 import { getFeatured, repoName } from '../../data/projects';
+import { coverUrl } from '../../lib/cover';
 import { getGithubSnapshot, statsFor } from '../../lib/github';
 import { statusText } from '../../lib/project-status';
 import type { Project } from '../../types/project';
@@ -37,7 +38,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     {project.cover && (
       <img
         class="preview"
-        src={`${base}/img/spiral/${project.cover}.webp`}
+        src={coverUrl(project.cover)}
         alt={`Portada de ${project.title}`}
         width="1440"
         height="900"

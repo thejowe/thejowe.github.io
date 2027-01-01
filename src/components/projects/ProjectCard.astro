@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../../types/project';
 import type { RepoStats } from '../../lib/github';
+import { coverUrl } from '../../lib/cover';
 import { statusText } from '../../lib/project-status';
 
 interface Props {
@@ -17,7 +18,7 @@ const href = project.featured ? `${base}/proyectos/${project.slug}/` : project.r
   {project.cover && (
     <img
       class="preview"
-      src={`${base}/img/spiral/${project.cover}.webp`}
+      src={coverUrl(project.cover)}
       alt={`Portada de ${project.title}`}
       width="1440"
       height="900"

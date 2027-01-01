@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../config/site';
+import { coverUrl } from '../lib/cover';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const work = [
@@ -36,7 +37,7 @@ const work = [
     <h1>Sobre mí</h1>
     <div class="ribbon" aria-hidden="true">
       {work.map(({ slug }) => (
-        <img src={`${base}/img/spiral/${slug}.webp`} alt="" width="1440" height="900" />
+        <img src={coverUrl(slug)} alt="" width="1440" height="900" />
       ))}
     </div>
     <div class="rows">
