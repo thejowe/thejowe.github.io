@@ -31,6 +31,18 @@ for (const route of routes) {
   });
 }
 
+test('el rótulo de cristal lleva a la portada y solo sale en las páginas interiores', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('.mark')).toHaveCount(0);
+  for (const route of ['/proyectos', '/sobre-mi', '/contacto']) {
+    await page.goto(route);
+    await page.getByRole('link', { name: 'thejowe, inicio', exact: true }).click();
+    await expect(page).toHaveURL('/');
+  }
+});
+
 test('la ruta inexistente sirve la 404', async ({ page }) => {
   const res = await page.goto('/no-existe');
   expect(res?.status()).toBe(404);

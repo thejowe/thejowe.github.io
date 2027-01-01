@@ -79,6 +79,16 @@ const isMarked = (path: string) => isCurrent(path) || (current === '/' && path =
         Trabajando en todo el mundo
       </div>
       <nav aria-label="Principal">
+        {current !== '/' && (
+          <a class="mark" href={`${base}/`}>
+            <img
+              src={`${base}/img/thejowe-cristal.webp`}
+              alt="thejowe, inicio"
+              width="600"
+              height="154"
+            />
+          </a>
+        )}
         {nav.map(({ path, label }) => (
           <a href={base + path} aria-current={isCurrent(path) ? 'page' : undefined}>
             {isMarked(path) ? `[${label}]` : label}

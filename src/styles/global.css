@@ -111,6 +111,13 @@ body {
   margin: 0;
   padding: 0;
 }
+.mark {
+  margin-bottom: 8px;
+}
+.mark img {
+  width: clamp(116px, 15vw, 220px);
+  height: auto;
+}
 .utilities {
   justify-self: end;
   justify-items: end;

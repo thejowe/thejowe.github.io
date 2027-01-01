@@ -18,7 +18,7 @@ El primer desplazamiento retira la marca, acerca la cámara a Cofounder y revela
 
 ## Páginas interiores
 
-Sobre mí, Contacto, Proyectos, las fichas y la 404 comparten con la portada la cabecera de `Base.astro`, el papel gris, la tinta y el marcador amarillo. Los estilos comunes viven en `src/styles/global.css`; los exclusivos de la portada, en `src/styles/spiral.css`. Los corchetes de la navegación señalan la sección abierta. Sobre mí repite la cinta de capturas con perspectiva CSS, sin WebGL.
+Sobre mí, Contacto, Proyectos, las fichas y la 404 comparten con la portada la cabecera de `Base.astro`, el papel gris, la tinta y el marcador amarillo. Los estilos comunes viven en `src/styles/global.css`; los exclusivos de la portada, en `src/styles/spiral.css`. Los corchetes de la navegación señalan la sección abierta. Sobre la navegación, el rótulo de cristal enlaza a la portada; `public/img/thejowe-cristal.webp` es un fotograma con transparencia de `spiral-scene.ts` y hay que regenerarlo si cambia el cristal. Sobre mí repite la cinta de capturas con perspectiva CSS, sin WebGL.
 
 ## Accesibilidad y carga
 
