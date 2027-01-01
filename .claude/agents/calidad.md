@@ -12,8 +12,8 @@ Lee primero `docs/plan/CONCEPTO.md` y `docs/plan/PLAN.md`. Tu checklist vive en 
 
 1. Lint + formato + `astro check` + Vitest, todo ejecutable con `npm run <script>` y en `.github/workflows/ci.yml`.
 2. Tests de lógica (normalizador de GitHub, filtros de «otros repos», ordenación, fallback de caché).
-3. E2E con Playwright: todas las rutas 200, navegación por teclado, toggle de tema persistente.
-4. Accesibilidad con axe: 0 violaciones serias/críticas en ambos temas.
+3. E2E con Playwright: todas las rutas 200, navegación por teclado.
+4. Accesibilidad con axe: 0 violaciones serias/críticas.
 5. SEO: title/description únicos, Open Graph, Twitter card, `sitemap.xml`, `robots.txt`, JSON-LD `Person`.
 6. Lighthouse CI ≥ 95 en rendimiento, accesibilidad, buenas prácticas y SEO (el CI falla si baja).
 7. Enlaces rotos: internos en CI; externos en tarea programada, no en cada PR.

@@ -1,19 +1,157 @@
 ---
 import Base from '../layouts/Base.astro';
-import About from '../components/sections/About.astro';
+import { site } from '../config/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const work = [
+  {
+    name: 'Cofounder',
+    slug: 'cofounder',
+    what: 'App móvil para encontrar con quién fundar.',
+    role: 'Diseño y desarrollo',
+    href: 'https://getcofounder.app/',
+  },
+  {
+    name: 'SecondThought',
+    slug: 'secondthought',
+    what: 'Análisis de jugadas para jugadores de FPS.',
+    role: 'Diseño y desarrollo',
+    href: 'https://secondthought.store/',
+  },
+  {
+    name: 'CoStriver',
+    slug: 'costriver',
+    what: 'Mentor de IA sin pantalla para el escritorio.',
+    role: 'CTO',
+    href: 'https://costriver.com/',
+  },
+];
 ---
 
-<Base title="Sobre mí" description="Quién soy, mi stack y mi trabajo como freelance.">
-  <About>
-    <p>
-      Soy thejowe y desarrollo software por mi cuenta. Mi proyecto principal es una app móvil con
-      Expo y Supabase, disponible en español, inglés y catalán.
-    </p>
-    <p>
-      Stack: TypeScript, React Native, Expo, Supabase (PostgreSQL), HTML y CSS. Este sitio está
-      hecho con Astro.
-    </p>
-    <p>Trabajo como freelance: si tienes una app o una web en mente, escríbeme.</p>
-    <p>Puedes consultar el código de estos proyectos en GitHub.</p>
-  </About>
+<Base
+  title="Sobre mí"
+  description="Quién soy, en qué trabajo, mi stack y cómo colaboro como freelance."
+>
+  <div class="page">
+    <h1>Sobre mí</h1>
+    <div class="ribbon" aria-hidden="true">
+      {work.map(({ slug }) => (
+        <img src={`${base}/img/spiral/${slug}.webp`} alt="" width="1440" height="900" />
+      ))}
+    </div>
+    <div class="rows">
+      <section>
+        <h2>Quién soy</h2>
+        <div class="who">
+          <p class="lead">Soy thejowe y desarrollo software por mi cuenta.</p>
+          <div class="prose">
+            {site.tagline && <p>{site.tagline}</p>}
+            <p>
+              Mi proyecto principal es una app móvil con Expo y Supabase, disponible en español,
+              inglés y catalán.
+            </p>
+            <p>
+              Puedes consultar en{' '}
+              <a
+                class="inline"
+                href={`https://github.com/${site.githubUser}`}
+                target="_blank"
+                rel="me noopener"
+              >
+                GitHub (@{site.githubUser})<span class="sr-only"> (nueva pestaña)</span>
+              </a>{' '}
+              el código de estos proyectos.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>En qué trabajo</h2>
+        <ul class="work">
+          {work.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener">
+                {item.name} <span aria-hidden="true">↗</span>
+                <span class="sr-only"> (nueva pestaña)</span>
+              </a>
+              <p class="prose">{item.what}</p>
+              <span>{item.role}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>Stack</h2>
+        <div class="prose">
+          <p>
+            TypeScript, React Native, Expo, Next.js, Supabase (PostgreSQL), Tauri, Rust, HTML y CSS.
+          </p>
+          <p>Este sitio está hecho con Astro.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Freelance</h2>
+        <div class="prose">
+          <p>Trabajo como freelance: si tienes una app o una web en mente, escríbeme.</p>
+          <p>
+            <a class="marker" href={`${base}/contacto`}>
+              Hablemos
+            </a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
 </Base>
+
+<style>
+  /* Eco estático de la cinta de la portada: los extremos se abren hacia la cámara */
+  .ribbon {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-inline: calc(var(--edge) * -1);
+    overflow-x: clip;
+    perspective: 70vw;
+  }
+  .ribbon img {
+    width: 100%;
+    height: auto;
+  }
+  .ribbon img:first-child {
+    transform: rotateY(38deg);
+    transform-origin: right;
+  }
+  .ribbon img:last-child {
+    transform: rotateY(-38deg);
+    transform-origin: left;
+  }
+  .who {
+    display: grid;
+    gap: 24px;
+  }
+  .prose .inline {
+    text-decoration: underline;
+  }
+  .work {
+    display: grid;
+    gap: 24px;
+  }
+  .work li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) 21ch;
+    align-items: baseline;
+    gap: 4px var(--edge);
+  }
+  .work a {
+    font:
+      600 clamp(24px, 2.6vw, 40px)/1.1 Arial,
+      sans-serif;
+    letter-spacing: -0.045em;
+    text-transform: none;
+  }
+  @media (max-width: 900px) {
+    .work li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

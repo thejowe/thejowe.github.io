@@ -1,5 +1,9 @@
 # TODO maestro — Portfolio web
 
+## 2026-12-31 · Páginas interiores con el diseño de la portada
+
+- [x] Sobre mí, Contacto, Proyectos, fichas y 404 usan el diseño de [DISENO-ESPIRAL.md](DISENO-ESPIRAL.md). Retirados el pixel art, sus fuentes y el selector de tema.
+
 ## 2026-12-31 · SecondThought en el portfolio
 
 - [x] Añadido SecondThought a la espiral y a [Proyectos](todo/proyectos.md); CoStriver figura con el rol de CTO y la ubicación pasa a Lleida. Suite de Playwright y capturas a 1120 × 700 y 375 × 812.

@@ -1,6 +1,6 @@
 # Portada de thejowe
 
-La portada abre con la cámara dentro de una cinta de proyectos. Las capturas alternas de Cofounder y CoStriver recorren la cara interior de un cilindro abierto. El centro permite reconocer cada web y los extremos se ensanchan hasta salir del encuadre. El fondo es gris claro en ambos temas del sistema.
+La portada abre con la cámara dentro de una cinta de proyectos. Las capturas alternas de Cofounder y CoStriver recorren la cara interior de un cilindro abierto. El centro permite reconocer cada web y los extremos se ensanchan hasta salir del encuadre. El fondo es gris claro.
 
 ## Contenido
 
@@ -15,6 +15,10 @@ Las dos imágenes de `public/img/spiral/` proceden de Playwright a 1440 × 900 s
 «thejowe» y el símbolo © tienen geometría extruida y biselada. El material de vidrio transmite la imagen de la cinta y refleja un entorno de estudio. `wordmark.typeface.json` contiene los glifos utilizados de Instrument Sans y su licencia OFL. En el centro se superpone el texto de identidad en HTML.
 
 El primer desplazamiento retira la marca, acerca la cámara a Cofounder y revela los controles de las esquinas. El segundo gira la cinta un cuarto de vuelta hacia CoStriver. ScrollTrigger ajusta la posición al soltar. Las cuatro flechas, Av Pág, Re Pág y el índice permiten cambiar de parada. En móvil se muestra un contador. El reloj usa la zona Europe/Madrid.
+
+## Páginas interiores
+
+Sobre mí, Contacto, Proyectos, las fichas y la 404 comparten con la portada la cabecera de `Base.astro`, el papel gris, la tinta y el marcador amarillo. Los estilos comunes viven en `src/styles/global.css`; los exclusivos de la portada, en `src/styles/spiral.css`. Los corchetes de la navegación señalan la sección abierta. Sobre mí repite la cinta de capturas con perspectiva CSS, sin WebGL.
 
 ## Accesibilidad y carga
 

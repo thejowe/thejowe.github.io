@@ -25,7 +25,7 @@ Web personal estática que sirve de portfolio de desarrollo: presenta quién soy
 3. **Resto de repos públicos** — lista compacta generada desde la API de GitHub.
 4. **Sobre mí** — bio breve, stack, qué busco.
 5. **Contacto** — email, GitHub, (LinkedIn si se decide).
-6. **Utilidades** — toggle claro/oscuro, 404, `sitemap.xml`, `robots.txt`, metadatos Open Graph.
+6. **Utilidades** — 404, `sitemap.xml`, `robots.txt`, metadatos Open Graph.
 
 ## Datos reales de partida (a 2026-11-07)
 

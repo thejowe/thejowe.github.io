@@ -21,6 +21,8 @@ export interface Project {
   role: string;
   /** Tecnologías, en orden de relevancia. */
   stack: string[];
+  /** Captura de portada: `public/img/spiral/<cover>.webp`, 1440 × 900. */
+  cover?: string;
   /** URL del repositorio. Omitir si es privado y no se enlaza. */
   repo?: string;
   /** URL de la demo desplegada. */

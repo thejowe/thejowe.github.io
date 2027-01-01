@@ -16,8 +16,8 @@
 
 ## E2E y accesibilidad (tras `visual`)
 - [x] [Claude] Playwright: rutas 200, teclado (Tab/foco visible/skip-link/Enter/Espacio), toggle persiste y sin flash — `routes.spec.ts`, `theme-keyboard.spec.ts`; `npm run test:e2e`: 35 passed
-- [x] [Claude] axe (wcag2a/2aa/21a/21aa/22aa) en `/`, `/proyectos`, `/proyectos/lockin`, `/sobre-mi`, `/contacto`, 404, claro y oscuro: 0 violaciones — `tests/e2e/a11y.spec.ts` (12 tests verdes). Auditoría manual WCAG 2.2 de la skill `accessibility` pendiente de pasada visual (axe no cubre target size, foco oculto, etc.)
-- [ ] [comprobador] Contraste real del texto sobre fondos en claro y oscuro
+- [x] [Claude] axe (wcag2a/2aa/21a/21aa/22aa) en `/`, `/proyectos`, `/proyectos/lockin`, `/sobre-mi`, `/contacto`, 404: 0 violaciones — `tests/e2e/a11y.spec.ts` (12 tests verdes). Auditoría manual WCAG 2.2 de la skill `accessibility` pendiente de pasada visual (axe no cubre target size, foco oculto, etc.)
+- [ ] [comprobador] Contraste real del texto sobre fondos
 
 ## SEO y rendimiento
 - [~] [Codex] `title` + `description` únicos (test e2e verde), Open Graph + Twitter card + canonical coherentes (verde, `seo.spec.ts`). Imagen OG: no hay imagen real en `public/img` (vacío); omitida a propósito. Twitter card = `summary`

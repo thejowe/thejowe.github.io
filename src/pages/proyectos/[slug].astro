@@ -1,11 +1,10 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
-import Sprite from '../../components/ui/Sprite.astro';
 import { site } from '../../config/site';
 import { getFeatured, repoName } from '../../data/projects';
 import { getGithubSnapshot, statsFor } from '../../lib/github';
-import { projectIcon } from '../../lib/pixel/sprites/projects';
+import { statusText } from '../../lib/project-status';
 import type { Project } from '../../types/project';
 
 export const getStaticPaths = (async () => {
@@ -30,124 +29,85 @@ const pushed = stats?.pushedAt
   : null;
 const details = (project.details ?? []).map((d) => d.trim()).filter(Boolean);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const statusText: Record<Project['status'], string> = {
-  active: 'Activo',
-  maintained: 'Mantenido',
-  prototype: 'Prototipo',
-  archived: 'Archivado',
-};
 ---
 
 <Base title={project.title} description={project.summary}>
-  <article class="project-detail">
-    <header class="project-detail__head">
-      <nav class="crumbs" aria-label="Migas de pan">
-        <ol>
-          <li>
-            <a href={`${base}/`}>Inicio</a>
-          </li>
-          <li>
-            <a href={`${base}/proyectos/`}>Proyectos</a>
-          </li>
-          <li>
-            <span aria-current="page">{project.title}</span>
-          </li>
-        </ol>
-      </nav>
-      <h1 class="px-title">{project.title}</h1>
-      <div class="project-detail__intro px-box px-box--lift">
-        <div class="project-detail__icon px-box px-box--sunk">
-          <Sprite name={projectIcon(project.slug)} scale={2} />
-        </div>
-        <p>{project.summary}</p>
-      </div>
-    </header>
-
-    {details.length > 0 && (
-      <section class="project-detail__about" aria-labelledby="about-app-title">
-        <h2 id="about-app-title" class="hud-label">
-          Qué es
-        </h2>
-        {details.map((d) => (
-          <p>{d}</p>
-        ))}
-      </section>
+  <article class="page">
+    <h1 class="compact">{project.title}</h1>
+    {project.cover && (
+      <img
+        class="preview"
+        src={`${base}/img/spiral/${project.cover}.webp`}
+        alt={`Portada de ${project.title}`}
+        width="1440"
+        height="900"
+      />
     )}
-
-    <section class="project-detail__sheet" aria-labelledby="sheet-title">
-      <h2 id="sheet-title" class="hud-label">
-        Ficha del objeto
-      </h2>
-      <dl>
-        <div class="px-box px-box--sunk">
-          <dt class="hud-label">Rol</dt>
-          <dd>{project.role}</dd>
-        </div>
-        <div class="px-box px-box--sunk">
-          <dt class="hud-label">Año</dt>
-          <dd>{project.year}</dd>
-        </div>
-        <div class="px-box px-box--sunk">
-          <dt class="hud-label">Estado</dt>
-          <dd>{statusText[project.status]}</dd>
-        </div>
-        {stats && (
-          <div class="px-box px-box--sunk">
-            <dt class="hud-label">Estrellas</dt>
-            <dd>
-              <Sprite name="star" palette={{ y: 'var(--accent)' }} />
-              {stats.stars}
-            </dd>
+    <div class="rows">
+      <section>
+        <h2>Qué es</h2>
+        <p class="lead">{project.summary}</p>
+        {details.length > 0 && (
+          <div class="prose details">
+            {details.map((d) => (
+              <p>{d}</p>
+            ))}
           </div>
         )}
+      </section>
+      <dl>
+        <dt>Rol</dt>
+        <dd>{project.role}</dd>
+        <dt>Año</dt>
+        <dd>{project.year}</dd>
+        <dt>Estado</dt>
+        <dd>{statusText[project.status]}</dd>
+        {stats && (
+          <>
+            <dt>Estrellas</dt>
+            <dd>{stats.stars}</dd>
+          </>
+        )}
         {pushed && (
-          <div class="px-box px-box--sunk">
-            <dt class="hud-label">Última actividad</dt>
+          <>
+            <dt>Última actividad</dt>
             <dd>
               <time datetime={stats?.pushedAt ?? undefined}>{pushed}</time>
             </dd>
-          </div>
+          </>
         )}
+        <dt>Tecnologías</dt>
+        <dd>{languages.join(', ')}</dd>
       </dl>
-    </section>
-
-    <section class="project-detail__stack" aria-labelledby="stack-title">
-      <h2 id="stack-title" class="hud-label">
-        Tecnologías
-      </h2>
-      <ul class="chips">
-        {languages.map((l) => (
-          <li>{l}</li>
-        ))}
-      </ul>
-    </section>
-
-    <nav class="project-detail__links" aria-label="Enlaces del proyecto">
-      <ul>
-        {project.demo && (
-          <li>
-            <a class="px-btn" href={project.demo} rel="noopener">
-              Ver la web de la app
-            </a>
-          </li>
-        )}
-        {project.repo && (
-          <li>
-            <a
-              class:list={['px-btn', project.demo && 'px-btn--ghost']}
-              href={project.repo}
-              rel="noopener"
-            >
-              Ver código en GitHub
-            </a>
-          </li>
-        )}
-        <li>
-          <a class="px-btn px-btn--ghost" href={`${base}/proyectos/`}>
-            Volver a proyectos
-          </a>
-        </li>
-      </ul>
-    </nav>
+      <nav aria-label="Enlaces del proyecto">
+        <a href={`${base}/proyectos/`}>
+          <span aria-hidden="true">←</span> Volver a proyectos
+        </a>
+        <ul>
+          {project.demo && (
+            <li>
+              <a class="marker" href={project.demo} rel="noopener">
+                Ver la web <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )}
+          {project.repo && (
+            <li>
+              <a href={project.repo} rel="noopener">
+                Ver código en GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </nav>
+    </div>
   </article>
 </Base>
+
+<style>
+  @media (min-width: 701px) {
+    .details {
+      grid-column: 2;
+    }
+  }
+</style>

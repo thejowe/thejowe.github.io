@@ -10,5 +10,5 @@ Este archivo lo lee cualquier agente de código que siga la convención AGENTS.m
 - Sitio **estático**: Astro + TypeScript, sin backend, sin secretos en el cliente. Los datos de GitHub se piden **en build**, nunca desde el navegador del visitante.
 - Antes de usar APIs de Astro, lee la doc de la versión instalada (`https://docs.astro.build`) — no escribas de memoria.
 - **Skills primero**: si la tarea coincide con una skill de la tabla «Skills obligatorias por bloque» de `PLAN.md` (`astro`, `ui-taste`, `web-design-guidelines`, `accessibility`, `seo-audit`, `motion-doctrine`), úsala. Codex: sin skills, aplica sus criterios leyendo la guía equivalente.
-- Accesibilidad (WCAG 2.2 AA), `prefers-reduced-motion` y modo claro/oscuro son requisitos, no extras.
+- Accesibilidad (WCAG 2.2 AA) y `prefers-reduced-motion` son requisitos, no extras. El sitio tiene un único tema, el de la portada (`docs/plan/DISENO-ESPIRAL.md`).
 - Nada de acciones hacia fuera (crear repo en GitHub, push, activar Pages, comprar dominio, publicar repos privados) sin confirmación explícita del usuario.

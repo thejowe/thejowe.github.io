@@ -2,24 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { createScene } from './spiral-scene';
 
-function showClock() {
-  const clock = document.querySelector<HTMLTimeElement>('.utilities time')!;
-  const format = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Europe/Madrid',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-  function tick() {
-    clock.dateTime = new Date().toISOString();
-    clock.textContent = `(Lleida) ${format.format(new Date())}`;
-  }
-  tick();
-  clock.hidden = false;
-  window.setInterval(tick, 10000);
-}
-
 export function startSpiral() {
-  showClock();
   const root = document.querySelector<HTMLElement>('.spiral')!;
   const articles = Array.from(root.querySelectorAll('article'));
   const count = articles.length;

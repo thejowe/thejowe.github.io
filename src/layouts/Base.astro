@@ -1,12 +1,6 @@
 ---
 import '../styles/global.css';
 import { site } from '../config/site';
-import ThemeInit from '../components/ui/ThemeInit.astro';
-import ThemeToggle from '../components/ui/ThemeToggle.astro';
-import Footer from '../components/sections/Footer.astro';
-import Sky from '../components/ui/Sky.astro';
-import Sprite from '../components/ui/Sprite.astro';
-import NavLink from '../components/ui/NavLink.astro';
 
 interface Props {
   /** Título de la página; se compone como «título · sitio». Omitir en portada. */
@@ -14,10 +8,9 @@ interface Props {
   description?: string;
   /** Excluye la página de los buscadores. */
   noindex?: boolean;
-  bare?: boolean;
 }
 
-const { title, description = site.description, noindex = false, bare = false } = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
 const personName = site.name ?? site.githubUser;
@@ -37,19 +30,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const nav = [
-  { href: `${base}/`, path: '/', label: 'Inicio' },
-  { href: `${base}/proyectos`, path: '/proyectos', label: 'Proyectos' },
-  { href: `${base}/sobre-mi`, path: '/sobre-mi', label: 'Sobre mí' },
-  { href: `${base}/contacto`, path: '/contacto', label: 'Contacto' },
+  { path: '/proyectos', label: 'Proyectos' },
+  { path: '/sobre-mi', label: 'Sobre mí' },
+  { path: '/contacto', label: 'Contacto' },
 ];
-const isCurrent = (path: string) =>
-  path === '/' ? current === '/' : current === path || current.startsWith(`${path}/`);
+const isCurrent = (path: string) => current === path || current.startsWith(`${path}/`);
+// Los corchetes marcan la sección abierta; la portada es la de proyectos.
+const isMarked = (path: string) => isCurrent(path) || (current === '/' && path === '/proyectos');
 ---
 
 <!doctype html>
 <html lang={site.lang}>
   <head>
-    <ThemeInit />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
@@ -66,41 +58,60 @@ const isCurrent = (path: string) =>
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <script type="application/ld+json" set:html={personJson} />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#060b12" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#e3e6e9" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {!bare && <link rel="preload" href="/fonts/wisp-pixel.woff2" as="font" type="font/woff2" crossorigin />}
     <slot name="head" />
   </head>
-  <body class:list={{ bare }}>
-    {!bare && <Sky />}
-    <a class="skip-link px-btn" href="#contenido">
+  <body>
+    <a class="skip-link" href="#contenido">
       Saltar al contenido
     </a>
-    {bare ? <slot name="header" /> : <header class="hud px-box px-box--lift">
-      <a href={`${base}/`} class="site-name">
-        <span class="wisp">
-          <Sprite name="wisp" />
+    <header class="masthead">
+      <div class="identity">
+        <span aria-hidden="true" class="ghost-year">
+          2027
         </span>
-        <span class="site-name-text">{site.name ?? site.title}</span>
-      </a>
+        <a href={`${base}/`} aria-label="Thejowe ©2027, inicio">
+          Thejowe ©2027
+        </a>
+        <br />
+        Diseño y desarrollo
+        <br />
+        Trabajando en todo el mundo
+      </div>
       <nav aria-label="Principal">
-        <ul>
-          {nav.map((item) => (
-            <li>
-              <NavLink href={item.href} current={isCurrent(item.path)}>
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+        {nav.map(({ path, label }) => (
+          <a href={base + path} aria-current={isCurrent(path) ? 'page' : undefined}>
+            {isMarked(path) ? `[${label}]` : label}
+          </a>
+        ))}
       </nav>
-      <ThemeToggle />
-    </header>}
+      <div class="utilities">
+        <time hidden></time>
+        <a class="talk" href={`${base}/contacto`}>
+          Hablemos
+        </a>
+      </div>
+    </header>
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    {!bare && <Footer />}
+    <script>
+      const clock = document.querySelector<HTMLTimeElement>('.utilities time')!;
+      const format = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Europe/Madrid',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      function tick() {
+        clock.dateTime = new Date().toISOString();
+        clock.textContent = `(Lleida) ${format.format(new Date())}`;
+      }
+      tick();
+      clock.hidden = false;
+      window.setInterval(tick, 10000);
+    </script>
   </body>
 </html>

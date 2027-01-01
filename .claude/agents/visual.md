@@ -1,6 +1,6 @@
 ---
 name: visual
-description: Agente de diseño visual del portfolio. Úsalo para elegir la dirección estética, los tokens (color, tipografía, espaciado), los componentes de UI, las secciones (hero, proyectos, sobre mí), el modo claro/oscuro y el motion respetando prefers-reduced-motion. Depende del layout de arquitecto.
+description: Agente de diseño visual del portfolio. Úsalo para elegir la dirección estética, los tokens (color, tipografía, espaciado), los componentes de UI, las secciones (hero, proyectos, sobre mí) y el motion respetando prefers-reduced-motion. Depende del layout de arquitecto.
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -18,14 +18,13 @@ Primero, y siempre que la tarea coincida: **`ui-taste`** (hero, tarjetas de proy
 
 ## Qué entregas
 
-1. Tokens en `src/styles/tokens.css` (claro/oscuro con `prefers-color-scheme` + toggle persistente **sin flash**).
-2. Componentes `src/components/ui/` (Button, Card, Tag, NavLink, ThemeToggle) y secciones `src/components/sections/` (Hero, proyectos, sobre mí, contacto, footer, 404).
-3. Fuentes autoalojadas en `public/fonts/` con `font-display: swap`.
-4. Motion sutil (entradas, hover, View Transitions) que **siempre** respeta `prefers-reduced-motion` y no daña LCP ni CLS.
+1. Tokens y estilos compartidos en `src/styles/global.css`: un único tema claro, el de la portada (`docs/plan/DISENO-ESPIRAL.md`).
+2. Portada (`src/styles/spiral.css`, `src/components/sections/`) y páginas interiores.
+3. Motion sutil (entradas, hover, View Transitions) que **siempre** respeta `prefers-reduced-motion` y no daña LCP ni CLS.
 
 ## Alcance de archivos
 
-`src/styles/`, `src/components/ui/`, `src/components/sections/`, `public/fonts/`, `public/img/`.
+`src/styles/`, `src/components/sections/`, `public/img/`.
 No toques lógica de datos (`proyectos`), textos (`contenido`) ni layout/rutas (`arquitecto`). Si un cambio de layout es imprescindible, pídelo.
 
 ## Requisitos duros

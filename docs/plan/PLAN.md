@@ -116,12 +116,12 @@ Capa curada `src/data/projects.ts` (qué se destaca, orden, slug, demo, visibili
 **Nunca**: llamar a la API desde el navegador; incluir un token en el bundle.
 
 ### 4. `visual` — diseño
-Tokens (color, tipografía, espaciado, radios, sombras) con claro/oscuro, componentes de UI (botón, tarjeta, tag, nav), hero, motion (entrada, hover, transiciones de vista) siempre con `prefers-reduced-motion`. Dirección estética decidida en D2.
-**Archivos**: `src/styles/`, `src/components/ui/`, `src/components/sections/`, `public/fonts/`, `public/img/`.
+Tokens (color, tipografía, espaciado, radios, sombras) en `src/styles/global.css`, un único tema claro igual que la portada, motion (entrada, hover, transiciones de vista) siempre con `prefers-reduced-motion`. Dirección estética decidida en D2.
+**Archivos**: `src/styles/`, `src/components/sections/`, `public/img/`.
 **Usa**: skills `impeccable`, `design-taste-frontend`, `animate`, `apple-design` según la dirección elegida.
 
 ### 5. `calidad` — verificación
-ESLint + Prettier, `astro check`, Vitest (lib de GitHub, ordenación, filtros), Playwright (rutas, nav por teclado, tema), axe (0 violaciones), Lighthouse CI (≥ 95 en las cuatro), SEO (title/description por página, Open Graph, `sitemap.xml`, `robots.txt`, JSON-LD `Person`), comprobador de enlaces rotos.
+ESLint + Prettier, `astro check`, Vitest (lib de GitHub, ordenación, filtros), Playwright (rutas, nav por teclado), axe (0 violaciones), Lighthouse CI (≥ 95 en las cuatro), SEO (title/description por página, Open Graph, `sitemap.xml`, `robots.txt`, JSON-LD `Person`), comprobador de enlaces rotos.
 **Archivos**: `tests/`, `eslint.config.js`, `.prettierrc`, `vitest.config.ts`, `playwright.config.ts`, `lighthouserc.json`, `.github/workflows/ci.yml`, `src/pages/robots.txt.ts`.
 
 ### 6. `publicacion` — salida
@@ -131,7 +131,7 @@ Repo `thejowe/thejowe.github.io` (o el nombre decidido en D1), workflow `pages.y
 
 ## Comprobaciones en navegador: el agente `comprobador`
 
-Toda casilla que diga «comprobar a mano», «ver en móvil» o «medir» la hace el agente `comprobador` (`.claude/agents/comprobador.md`) con Playwright/Chrome DevTools: levanta `npm run preview`, recorre rutas en 3 viewports (375, 768, 1440), en claro y oscuro, con y sin `prefers-reduced-motion`, y deja evidencia (capturas, informe Lighthouse, salida de axe) en `tests/artifacts/local/`.
+Toda casilla que diga «comprobar a mano», «ver en móvil» o «medir» la hace el agente `comprobador` (`.claude/agents/comprobador.md`) con Playwright/Chrome DevTools: levanta `npm run preview`, recorre rutas en 3 viewports (375, 768, 1440), con y sin `prefers-reduced-motion`, y deja evidencia (capturas, informe Lighthouse, salida de axe) en `tests/artifacts/local/`.
 
 - **No es un bloque**: sin alcance de producto ni checklist propia. Anota hallazgos en el `todo/<bloque>.md` del responsable («Hallazgos del comprobador») y no marca casillas ajenas.
 - **Sigue siendo del usuario**: lo que solo él puede dar — su foto, su CV, credenciales, validar que el tono suena a él, aprobar acciones hacia fuera.
@@ -141,7 +141,7 @@ Toda casilla que diga «comprobar a mano», «ver en móvil» o «medir» la hac
 | # | Decisión | Por defecto si no se responde | Bloquea |
 |---|---|---|---|
 | D1 | Nombre del repo / URL | `thejowe/thejowe.github.io` → `https://thejowe.github.io` | `publicacion` |
-| D2 | Dirección estética (minimalista editorial, brutalista, oscuro tipo terminal, etc.) | Editorial minimalista, claro/oscuro, una tipografía serif + una mono | `visual` |
+| D2 | Dirección estética (minimalista editorial, brutalista, oscuro tipo terminal, etc.) | Decidida: la de la portada, ver `DISENO-ESPIRAL.md` | `visual` |
 | D3 | Nombre a mostrar y posicionamiento (una frase) | Pendiente — el usuario lo da | `contenido` |
 | D4 | Qué repos privados se muestran (y con qué nivel de detalle) | Ninguno hasta que lo diga | `proyectos`, `contenido` |
 | D5 | Idiomas | Español primero; inglés como Fase 2 | `contenido` |
