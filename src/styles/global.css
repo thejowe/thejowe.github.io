@@ -102,21 +102,7 @@ body {
   padding: var(--edge);
 }
 .identity {
-  position: relative;
   width: fit-content;
-  isolation: isolate;
-}
-.ghost-year {
-  position: absolute;
-  z-index: -1;
-  top: -0.17em;
-  left: -0.04em;
-  font:
-    700 clamp(46px, 6vw, 92px)/1 Arial,
-    sans-serif;
-  color: #808386;
-  font-weight: 400;
-  letter-spacing: -0.08em;
 }
 .masthead nav,
 .utilities {

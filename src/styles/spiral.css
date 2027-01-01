@@ -10,11 +10,53 @@ body:has(.intro) .masthead,
 .intro .project-index {
   visibility: hidden;
 }
-.interactive canvas {
+.spiral-loader,
+.spiral-loading :is(.masthead, .covers) {
+  display: none;
+}
+html.spiral-loading {
+  background: #000;
+  overflow: clip;
+}
+.spiral-loading .spiral-loader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(34vw, clamp(120px, 13vw, 200px));
+  aspect-ratio: 17 / 5;
+  overflow: clip;
+  /* Primer fotograma de la misma geometría de cristal, antes de descargar Three.js. */
+  background: #000 url('/img/spiral/thejowe.webp') center / 100% 100% no-repeat;
+  filter: brightness(1.67);
+}
+.spiral-loading .sweep {
+  position: absolute;
+  inset: 0;
+  width: 250%;
+  background: linear-gradient(105deg, #999 42%, #fff 47%, #292929 54%);
+  mix-blend-mode: multiply;
+  animation: illuminate 12s linear both;
+}
+@keyframes illuminate {
+  0% {
+    transform: translateX(-58%);
+    animation-timing-function: ease-in-out;
+  }
+  9% {
+    transform: translateX(-20%);
+  }
+  100% {
+    transform: translateX(-12%);
+  }
+}
+.spiral canvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.interactive canvas {
   cursor: pointer;
 }
 .intro-caption {

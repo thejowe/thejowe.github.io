@@ -2,22 +2,33 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { createScene } from './spiral-scene';
 
+type SpiralScene = ReturnType<typeof createScene>;
+
 export function startSpiral() {
+  const html = document.documentElement;
   const root = document.querySelector<HTMLElement>('.spiral')!;
   const articles = Array.from(root.querySelectorAll('article'));
   const count = articles.length;
-  if (!count) return;
+  const motion = '(prefers-reduced-motion: no-preference)';
+  if (!count) {
+    html.classList.remove('spiral-loading');
+    return;
+  }
+  if (!matchMedia(motion).matches) html.classList.remove('spiral-loading');
+  else if (!html.classList.contains('spiral-loading')) return;
   const canvas = root.querySelector('canvas')!;
   const list = root.querySelector<HTMLOListElement>('.project-index')!;
   const buttons = Array.from(list.querySelectorAll('button'));
   const next = root.querySelector<HTMLButtonElement>('.advance')!;
   const caption = root.querySelector<HTMLElement>('.intro-caption')!;
   gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  gsap.matchMedia().add(motion, () => {
     const events = new AbortController();
     const { signal } = events;
-    let scene: ReturnType<typeof createScene> | undefined;
+    let scene: SpiralScene | undefined;
     let timeline: gsap.core.Timeline | undefined;
+    let entrance: gsap.core.Tween | undefined;
+    let illumination: Animation | undefined;
     const state = { progress: 0 };
     let active = -1;
     function update() {
@@ -54,6 +65,9 @@ export function startSpiral() {
     function reset() {
       if (signal.aborted) return;
       events.abort();
+      illumination?.cancel();
+      entrance?.kill();
+      html.classList.remove('spiral-loading');
       timeline?.scrollTrigger?.kill();
       timeline?.kill();
       scene?.dispose();
@@ -64,17 +78,64 @@ export function startSpiral() {
       articles.forEach((article) => (article.hidden = false));
     }
 
+    async function playEntrance(scene: SpiralScene) {
+      const loader = root.querySelector<HTMLElement>('.spiral-loader')!;
+      const sweep = loader.querySelector<HTMLElement>('.sweep')!;
+      const opening = { reveal: 0 };
+      let width = loader.offsetWidth;
+      let maxPixels = 1440 * 900;
+      const draw = () => scene.draw(0, opening.reveal, width);
+      function resizeOpening() {
+        width = loader.offsetWidth;
+        scene.resize(maxPixels);
+        draw();
+      }
+      window.addEventListener('resize', resizeOpening, { signal });
+      const start = performance.now();
+      resizeOpening();
+      await scene.waitForFrame(signal);
+      if (signal.aborted || !html.classList.contains('spiral-loading')) return reset();
+      // Si la GPU tarda en responder, aligera solo el zoom, nunca la portada final.
+      if (performance.now() - start > 500) {
+        maxPixels = 640 * 360;
+        resizeOpening();
+      }
+
+      // Completa el barrido desde donde esté, también con la escena en caché.
+      const elapsed = Number(sweep.getAnimations()[0]?.currentTime ?? 0);
+      illumination = sweep.animate(
+        [{ transform: getComputedStyle(sweep).transform }, { transform: 'translateX(0)' }],
+        { duration: Math.max(320, 1300 - elapsed), easing: 'ease-in-out', fill: 'forwards' },
+      );
+      await illumination.finished;
+      if (signal.aborted || !html.classList.contains('spiral-loading')) return reset();
+      canvas.hidden = false;
+      entrance = gsap.to(opening, {
+        reveal: 1,
+        duration: 0.95,
+        ease: 'power2.inOut',
+        onUpdate: draw,
+      });
+      await entrance;
+      window.removeEventListener('resize', resizeOpening);
+      html.classList.remove('spiral-loading');
+    }
+
     async function init() {
-      if (signal.aborted) return;
+      const loading = html.classList.contains('spiral-loading');
       const probe = document.createElement('canvas').getContext('webgl2');
-      if (!probe) return;
+      if (!probe) return reset();
       probe.getExtension('WEBGL_lose_context')?.loseContext();
-      const { createScene } = await import('./spiral-scene');
-      if (signal.aborted) return;
       const images = articles.map((article) => article.querySelector('img')!);
-      await Promise.all(images.map((image) => image.decode()));
-      if (signal.aborted) return;
+      const [{ createScene }] = await Promise.all([
+        import('./spiral-scene'),
+        ...images.map((image) => image.decode()),
+      ]);
+      if (signal.aborted || (loading && !html.classList.contains('spiral-loading'))) return;
+      canvas.addEventListener('webglcontextlost', reset, { signal });
       scene = createScene(canvas, images);
+      if (loading) await playEntrance(scene);
+      if (signal.aborted) return;
       root.classList.add('interactive');
       root.style.height = `${(count + 1) * 100}vh`;
       canvas.hidden = list.hidden = false;
@@ -128,18 +189,11 @@ export function startSpiral() {
         },
         { signal },
       );
-      canvas.addEventListener('webglcontextlost', reset, { signal });
       window.addEventListener('resize', resize, { signal });
       document.addEventListener('visibilitychange', update, { signal });
     }
 
-    function schedule() {
-      const load = () => init().catch(reset);
-      if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 800 });
-      else setTimeout(load, 0);
-    }
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true, signal });
+    init().catch(reset);
     return reset;
   });
 }
