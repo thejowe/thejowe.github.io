@@ -111,11 +111,9 @@ body {
   margin: 0;
   padding: 0;
 }
-.mark {
-  margin-bottom: 8px;
-}
 .mark img {
-  width: clamp(116px, 15vw, 220px);
+  /* El ancho de «[Proyectos]» en la monoespaciada del menú */
+  width: 11ch;
   height: auto;
 }
 .utilities {
