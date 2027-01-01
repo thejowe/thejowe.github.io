@@ -1,5 +1,6 @@
 # TODO — proyectos
 
+- [x] 2026-12-31 · Añadido CoStriver a la lista y con ficha propia, con el rol de CTO.
 - [x] 2026-12-25 · La demo de Cofounder enlaza al mismo dominio que la portada, [getcofounder.app](https://getcofounder.app/). Revisión del enlace y del sitio estático con `seo-audit` y `astro`.
 
 > Depende de `arquitecto` (tipo `Project`). Nunca llamar a la API desde el navegador ni meter un token en el bundle.

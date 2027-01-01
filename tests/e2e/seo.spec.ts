@@ -5,6 +5,7 @@ const routes = [
   '/proyectos',
   '/proyectos/lockin',
   '/proyectos/secondthought',
+  '/proyectos/costriver',
   '/sobre-mi',
   '/contacto',
 ];

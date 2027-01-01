@@ -9,7 +9,10 @@ const snapshot = await getGithubSnapshot(site.githubUser);
 const list = sortByYearDesc(projects);
 ---
 
-<Base title="Proyectos" description="Cofounder y SecondThought: qué son, mi papel y su estado.">
+<Base
+  title="Proyectos"
+  description="Cofounder, SecondThought y CoStriver: qué son, mi papel y su estado."
+>
   <div class="page">
     <h1>Proyectos</h1>
     <ProjectList projects={list} repos={snapshot.repos} />

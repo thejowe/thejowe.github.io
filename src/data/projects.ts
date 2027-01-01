@@ -47,6 +47,25 @@ export const projects: Project[] = [
     year: 2026,
     status: 'active',
   },
+  {
+    slug: 'costriver',
+    title: 'CoStriver',
+    summary:
+      'Mentor físico de escritorio con inteligencia artificial y sin pantalla: pulsas el dial y hablas para planificar prioridades, guardar ideas y revisar tu progreso.',
+    details: [
+      'CoStriver está pensado para personas con objetivos ambiciosos que quieren mantener la concentración y la constancia sin depender del móvil.',
+      'El prototipo funciona en Windows con un dial simulado: conversa por voz, organiza la agenda y conserva una modalidad sin conexión. La web reúne a las personas interesadas antes del lanzamiento en Kickstarter.',
+    ],
+    role: 'CTO',
+    stack: ['Python', 'JavaScript', 'OpenAI Realtime', 'SQLite', 'Three.js', 'Cloudflare Workers'],
+    cover: 'costriver',
+    demo: 'https://costriver.com/',
+    visibility: 'private-showcase',
+    featured: true,
+    order: 3,
+    year: 2026,
+    status: 'prototype',
+  },
 ];
 
 /**
