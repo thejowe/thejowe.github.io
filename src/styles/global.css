@@ -112,8 +112,7 @@ body {
   padding: 0;
 }
 .mark img {
-  /* El ancho de «[Proyectos]» en la monoespaciada del menú */
-  width: 11ch;
+  width: 16ch;
   height: auto;
 }
 .utilities {
