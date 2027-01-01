@@ -2,6 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 async function expectList(page: Page) {
+  await expect(page.locator('.spiral-loader')).toBeHidden();
+  await expect(page.locator('.masthead')).toBeVisible();
   await expect(page.locator('.spiral canvas')).toBeHidden();
   await expect(page.locator('.project-index')).toBeHidden();
   const articles = page.locator('.covers article');
@@ -33,6 +35,38 @@ test.use({
 });
 
 test.describe('espiral', () => {
+  test('el rótulo espera centrado a la escena y un fallo recupera la lista', async ({ page }) => {
+    await page.setViewportSize({ width: 1918, height: 959 });
+    const scene = page.waitForRequest('**/spiral-scene*.js');
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/spiral-scene*.js', async (route) => {
+      await pending;
+      await route.abort();
+    });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await scene;
+    try {
+      const loader = page.locator('.spiral-loader');
+      for (const [width, height] of [
+        [1918, 959],
+        [375, 812],
+      ]) {
+        await page.setViewportSize({ width, height });
+        await expect(loader).toBeVisible();
+        await expect(page.locator('.masthead')).toBeHidden();
+        await expect(page.locator('.covers')).toBeHidden();
+        const box = (await loader.boundingBox())!;
+        expect(box.width).toBeLessThan(width * 0.35);
+        expect(box.x + box.width / 2).toBeCloseTo(width / 2, 0);
+        expect(box.y + box.height / 2).toBeCloseTo(height / 2, 0);
+      }
+    } finally {
+      release();
+    }
+    await expectList(page);
+  });
+
   test('sin WebGL conserva la lista y no descarga la escena', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null });
@@ -54,6 +88,8 @@ test.describe('espiral', () => {
     test.setTimeout(90000);
     await page.goto('/');
     await expect(page.locator('.interactive canvas')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('.spiral-loader')).toBeHidden();
+    await expect(page.locator('.intro-caption')).toBeVisible();
     const advance = page.locator('.advance');
     const rows = page.locator('.project-index button');
     const articles = page.locator('.covers article');

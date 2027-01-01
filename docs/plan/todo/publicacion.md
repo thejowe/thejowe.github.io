@@ -1,5 +1,7 @@
 # TODO — publicacion
 
+- [x] 2026-12-31 · Preparada la entrada animada para GitHub Pages. Se verificaron la rama `main`, la URL canónica y el sitemap de `https://thejowe.github.io/` con `seo-audit`. Se normalizó el formato de `Base.astro` que fallaba en CI.
+
 > Último bloque. **Todas las acciones hacia fuera (crear repo, push, activar Pages, README de perfil, dominio) requieren confirmación explícita del usuario en el momento** — la aprobación de una no vale para las demás.
 
 ## Antes de publicar

@@ -70,7 +70,9 @@ const isCurrent = (path: string) =>
     <meta name="theme-color" content="#060b12" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {!bare && <link rel="preload" href="/fonts/wisp-pixel.woff2" as="font" type="font/woff2" crossorigin />}
+    {!bare && (
+      <link rel="preload" href="/fonts/wisp-pixel.woff2" as="font" type="font/woff2" crossorigin />
+    )}
     <slot name="head" />
   </head>
   <body class:list={{ bare }}>
@@ -78,26 +80,30 @@ const isCurrent = (path: string) =>
     <a class="skip-link px-btn" href="#contenido">
       Saltar al contenido
     </a>
-    {bare ? <slot name="header" /> : <header class="hud px-box px-box--lift">
-      <a href={`${base}/`} class="site-name">
-        <span class="wisp">
-          <Sprite name="wisp" />
-        </span>
-        <span class="site-name-text">{site.name ?? site.title}</span>
-      </a>
-      <nav aria-label="Principal">
-        <ul>
-          {nav.map((item) => (
-            <li>
-              <NavLink href={item.href} current={isCurrent(item.path)}>
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <ThemeToggle />
-    </header>}
+    {bare ? (
+      <slot name="header" />
+    ) : (
+      <header class="hud px-box px-box--lift">
+        <a href={`${base}/`} class="site-name">
+          <span class="wisp">
+            <Sprite name="wisp" />
+          </span>
+          <span class="site-name-text">{site.name ?? site.title}</span>
+        </a>
+        <nav aria-label="Principal">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <NavLink href={item.href} current={isCurrent(item.path)}>
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ThemeToggle />
+      </header>
+    )}
     <main id="contenido" tabindex="-1">
       <slot />
     </main>

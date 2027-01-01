@@ -40,11 +40,20 @@ const image = (slug: string) => `${base}/img/spiral/${slug}.webp`;
 ---
 
 <Base bare>
+  <script is:inline slot="head">
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const html = document.documentElement;
+      html.classList.add('spiral-loading');
+      // Si el módulo no llega a ejecutarse, deja disponibles los enlaces HTML.
+      setTimeout(() => {
+        if (!document.querySelector('.spiral canvas:not([hidden])')) {
+          html.classList.remove('spiral-loading');
+        }
+      }, 12000);
+    }
+  </script>
   <header slot="header" class="masthead">
     <div class="identity">
-      <span aria-hidden="true" class="ghost-year">
-        2026
-      </span>
       Thejowe ©2026
       <br />
       {role}
@@ -65,6 +74,10 @@ const image = (slug: string) => `${base}/img/spiral/${slug}.webp`;
   </header>
   <section class="spiral" aria-label="Proyectos">
     <h1 class="sr-only">thejowe</h1>
+    <div class="spiral-loader" role="status">
+      <span class="sr-only">Cargando proyectos…</span>
+      <span class="sweep" aria-hidden="true"></span>
+    </div>
     <canvas aria-hidden="true" hidden></canvas>
     <div class="intro-caption" hidden>
       Thejowe ©2026

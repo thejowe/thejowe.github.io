@@ -1,5 +1,9 @@
 # TODO maestro — Portfolio web
 
+## 2026-12-31 · Entrada de la portada
+
+- [x] El [rótulo de cristal](todo/visual.md) se ilumina mientras carga la espiral y crece hasta su posición inicial. La [lista accesible](todo/calidad.md) sigue disponible si falla la carga o se prefiere reducir el movimiento.
+
 ## 2026-12-31 · SecondThought en el portfolio
 
 - [x] Añadido SecondThought a la espiral y a [Proyectos](todo/proyectos.md); CoStriver figura con el rol de CTO y la ubicación pasa a Lleida. Suite de Playwright y capturas a 1120 × 700 y 375 × 812.

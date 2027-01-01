@@ -1,5 +1,7 @@
 # TODO — visual
 
+- [x] 2026-12-31 · Rótulo pequeño y centrado sobre negro, iluminación de izquierda a derecha y transición a la espiral de 0,95 s. El primer fotograma de `thejowe.webp` procede de la escena a 680 × 200 con `draw(0, 0, 680)`. Retirado el año decorativo que tapaba la cabecera. Guías `ui-taste`, `motion-doctrine`, `threejs-animation` y `web-design-guidelines`.
+
 - [x] 2026-12-25 · La miniatura y la vista de Cofounder comparten una captura de 1440 × 900 de la portada negra con el móvil a la izquierda. Revisión visual con `ui-taste` y `web-design-guidelines`.
 
 - 2026-12-16 — Portada espiral en lugar de Hero/Intro, carteles procedurales y dos temas. Skills: `ui-taste`, `motion-doctrine`, `web-design-guidelines`, `accessibility`.
