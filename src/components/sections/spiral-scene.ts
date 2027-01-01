@@ -48,7 +48,7 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
     position.setY(i, position.getY(i) + (0.55 * position.getX(i)) / 4);
   }
   const band = new Mesh(geometry, new MeshBasicMaterial({ map, side: BackSide }));
-  const renderer = new WebGLRenderer({ canvas, antialias: true });
+  const renderer = new WebGLRenderer({ canvas });
   renderer.transmissionResolutionScale = 0.6;
   const scene = new Scene();
   const paper = new Color('#e3e6e9');
@@ -112,13 +112,22 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
     renderer,
     new WebGLRenderTarget(1, 1, { type: HalfFloatType }),
   );
+  // Suaviza la geometría antes de la lente. La salida solo dibuja un plano.
+  const gl = renderer.getContext() as WebGL2RenderingContext;
+  const samples = gl.getInternalformatParameter(
+    gl.RENDERBUFFER,
+    gl.RGBA16F,
+    gl.SAMPLES,
+  ) as Int32Array | null;
+  const msaa = samples?.find((n) => n <= 4) ?? 0;
   composer.addPass(new RenderPass(scene, camera));
   const lens = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, reveal: { value: 1 } },
+    uniforms: { tDiffuse: { value: null }, reveal: { value: 1 }, tint: { value: 1 } },
     vertexShader: `varying vec2 uv0;
       void main(){ uv0=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: `uniform sampler2D tDiffuse;
       uniform float reveal;
+      uniform float tint;
       varying vec2 uv0;
       void main(){
         vec2 d=uv0-.5;
@@ -137,7 +146,7 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
                     texture2D(tDiffuse,tap).g,texture2D(tDiffuse,tap-smear*.36).b);
         }
         vec3 color=sum/11.;
-        color=mix(color,vec3(.69,.73,.77),edge*.06);
+        color=mix(color,vec3(.69,.73,.77),edge*.06*tint);
         gl_FragColor=vec4(color,1.);
       }`,
   });
@@ -145,10 +154,11 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
   composer.addPass(lens);
   composer.addPass(output);
 
-  function resize(maxPixels = Infinity) {
-    const ratio = Math.sqrt(maxPixels / (innerWidth * innerHeight));
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, ratio));
+  function resize() {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(innerWidth, innerHeight, false);
+    composer.readBuffer.samples =
+      devicePixelRatio < 1.5 && canvas.width * canvas.height <= 2560 * 1440 ? msaa : 0;
     composer.setPixelRatio(renderer.getPixelRatio());
     composer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
@@ -156,7 +166,6 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
 
   // Espera al primer fotograma de la GPU sin bloquear el barrido de luz del navegador.
   async function waitForFrame(signal: AbortSignal) {
-    const gl = renderer.getContext() as WebGL2RenderingContext;
     const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     if (!fence) return;
     gl.flush();
@@ -165,6 +174,12 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
     }
     gl.deleteSync(fence);
   }
+
+  function wordmarkCoverage(loaderWidth = 0) {
+    if (loaderWidth) return (0.84 * loaderWidth) / innerWidth;
+    return camera.aspect < 0.8 ? 0.77 : 0.42;
+  }
+
   function draw(progress: number, reveal = 1, loaderWidth = 0) {
     if (document.hidden) return;
     const approach = MathUtils.smoothstep(progress, 0, 1);
@@ -172,7 +187,7 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
     const mobile = camera.aspect < 0.8;
     camera.fov = MathUtils.lerp(mobile ? 86 : 116, mobile ? 72 : 80, approach);
     // El primer encuadre reproduce el rótulo de carga a su tamaño real en pantalla.
-    if (reveal < 1) {
+    if (loaderWidth && reveal < 1) {
       const startFov = 2 * Math.atan((0.7 * innerHeight) / loaderWidth);
       camera.fov = MathUtils.lerp(MathUtils.radToDeg(startFov), camera.fov, reveal);
     }
@@ -182,7 +197,9 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
     scene.environmentRotation.set(0.56 * (1 - reveal), -1.7 * (1 - reveal), -0.1 * (1 - reveal));
     glass.envMapIntensity = MathUtils.lerp(12, 2.8, reveal);
     glass.metalness = 0.6 * (1 - reveal);
-    lens.uniforms.reveal.value = reveal;
+    // Sin ancho inicial, la marca y la portada comparten exactamente la misma proyección.
+    lens.uniforms.reveal.value = loaderWidth ? reveal : 1;
+    lens.uniforms.tint.value = loaderWidth ? 1 : reveal;
     camera.position.z = MathUtils.lerp(3.83, mobile ? 1.1 : -0.5, approach);
     camera.updateProjectionMatrix();
     ring.scale.x = mobile ? MathUtils.lerp(0.27, 0.53, approach) : 1;
@@ -197,14 +214,20 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
     letters.visible = approach < 0.98;
     letters.position.set(0, approach * 0.85, -1.8);
     const frameWidth = 3.6 * Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
-    const coverage = MathUtils.lerp(
-      (0.84 * loaderWidth) / innerWidth,
-      mobile ? 0.77 : 0.42,
-      reveal,
-    );
+    const coverage = MathUtils.lerp(wordmarkCoverage(loaderWidth), wordmarkCoverage(), reveal);
     letters.scale.setScalar(((frameWidth * coverage) / width) * (1 - approach));
     composer.render();
   }
+
+  function captureWordmark(still = document.createElement('canvas')) {
+    still.width = canvas.width;
+    still.height = canvas.height;
+    still.setAttribute('aria-hidden', 'true');
+    draw(0, 0);
+    still.getContext('2d')!.drawImage(canvas, 0, 0);
+    return still;
+  }
+
   function dispose() {
     geometry.dispose();
     band.material.dispose();
@@ -218,5 +241,5 @@ export function createScene(canvas: HTMLCanvasElement, images: HTMLImageElement[
     composer.dispose();
     renderer.dispose();
   }
-  return { resize, draw, waitForFrame, dispose };
+  return { resize, draw, waitForFrame, captureWordmark, wordmarkCoverage, dispose };
 }

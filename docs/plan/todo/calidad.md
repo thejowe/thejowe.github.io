@@ -1,5 +1,7 @@
 # TODO — calidad
 
+- [x] 2026-12-31 · Playwright compara la resolución del zoom con la de la portada a 800 × 450 con densidad 2×. Ambas deben medir 1600 × 900 píxeles.
+
 - [x] 2026-12-31 · Playwright comprueba el centrado del rótulo a 1918 × 959 y 375 × 812, la entrada a la espiral y el acceso a la lista con descarga fallida, sin JavaScript, sin WebGL o con movimiento reducido. Guías `accessibility` y `verification-before-completion`.
 
 - 2026-12-16 — Adaptadas las pruebas de portada, rutas, teclado, temas y axe a la espiral y su lista sin WebGL, JS o movimiento. Skills: `accessibility`, `web-design-guidelines`.

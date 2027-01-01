@@ -27,7 +27,7 @@ export function startSpiral() {
     const { signal } = events;
     let scene: SpiralScene | undefined;
     let timeline: gsap.core.Timeline | undefined;
-    let entrance: gsap.core.Tween | undefined;
+    let entrance: gsap.core.Animation | undefined;
     let illumination: Animation | undefined;
     const state = { progress: 0 };
     let active = -1;
@@ -83,22 +83,37 @@ export function startSpiral() {
       const sweep = loader.querySelector<HTMLElement>('.sweep')!;
       const opening = { reveal: 0 };
       let width = loader.offsetWidth;
-      let maxPixels = 1440 * 900;
+      let still: HTMLCanvasElement | undefined;
+      const cancelled = () => signal.aborted || !html.classList.contains('spiral-loading');
       const draw = () => scene.draw(0, opening.reveal, width);
       function resizeOpening() {
-        width = loader.offsetWidth;
-        scene.resize(maxPixels);
-        draw();
+        if (!loader.hidden) width = loader.offsetWidth;
+        scene.resize();
+        if (still) {
+          scene.captureWordmark(still);
+          scene.draw(0);
+        } else draw();
       }
       window.addEventListener('resize', resizeOpening, { signal });
       const start = performance.now();
       resizeOpening();
       await scene.waitForFrame(signal);
-      if (signal.aborted || !html.classList.contains('spiral-loading')) return reset();
-      // Si la GPU tarda en responder, aligera solo el zoom, nunca la portada final.
-      if (performance.now() - start > 500) {
-        maxPixels = 640 * 360;
-        resizeOpening();
+      if (cancelled()) return reset();
+
+      // Distingue la compilación inicial de una GPU que tarda en dibujar cada fotograma.
+      if (performance.now() - start > 100) {
+        const frameStart = performance.now();
+        still = scene.captureWordmark();
+        await scene.waitForFrame(signal);
+        if (cancelled()) return reset();
+        if (performance.now() - frameStart > 100) {
+          scene.draw(0);
+          await scene.waitForFrame(signal);
+          if (cancelled()) return reset();
+        } else {
+          still = undefined;
+          draw();
+        }
       }
 
       // Completa el barrido desde donde esté, también con la escena en caché.
@@ -108,15 +123,42 @@ export function startSpiral() {
         { duration: Math.max(320, 1300 - elapsed), easing: 'ease-in-out', fill: 'forwards' },
       );
       await illumination.finished;
-      if (signal.aborted || !html.classList.contains('spiral-loading')) return reset();
+      if (cancelled()) return reset();
+      if (still) {
+        loader.hidden = true;
+        canvas.before(still);
+        const scale = scene.wordmarkCoverage(width) / scene.wordmarkCoverage();
+        // El cambio de luz empieza cuando las dos siluetas ya coinciden.
+        entrance = gsap
+          .timeline()
+          .from(still, { scale, duration: 0.68, ease: 'power2.inOut' })
+          .from(canvas, {
+            opacity: 0,
+            duration: 0.27,
+            ease: 'power1.inOut',
+            clearProps: 'opacity',
+          });
+        signal.addEventListener(
+          'abort',
+          () => {
+            still?.remove();
+            canvas.style.removeProperty('opacity');
+          },
+          { once: true },
+        );
+      } else {
+        entrance = gsap.to(opening, {
+          reveal: 1,
+          duration: 0.95,
+          ease: 'power2.inOut',
+          onUpdate: draw,
+        });
+      }
       canvas.hidden = false;
-      entrance = gsap.to(opening, {
-        reveal: 1,
-        duration: 0.95,
-        ease: 'power2.inOut',
-        onUpdate: draw,
-      });
       await entrance;
+      still?.remove();
+      still = undefined;
+      entrance = undefined;
       window.removeEventListener('resize', resizeOpening);
       html.classList.remove('spiral-loading');
     }
@@ -139,7 +181,8 @@ export function startSpiral() {
       root.classList.add('interactive');
       root.style.height = `${(count + 1) * 100}vh`;
       canvas.hidden = list.hidden = false;
-      resize();
+      if (!loading) scene.resize();
+      update();
       timeline = gsap
         .timeline({
           scrollTrigger: {

@@ -35,6 +35,28 @@ test.use({
 });
 
 test.describe('espiral', () => {
+  test.describe('pantalla de alta densidad', () => {
+    test.use({ viewport: { width: 800, height: 450 }, deviceScaleFactor: 2 });
+
+    test('el zoom mantiene la resolución de la portada', async ({ page }) => {
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      const zoom = await page.waitForFunction(() => {
+        const canvas = document.querySelector<HTMLCanvasElement>(
+          '.spiral-loading canvas:not([hidden])',
+        );
+        return canvas && [canvas.width, canvas.height];
+      });
+      const portada = page.locator('.interactive canvas');
+      await expect(portada).toBeVisible({ timeout: 15000 });
+      const size = await portada.evaluate((canvas: HTMLCanvasElement) => [
+        canvas.width,
+        canvas.height,
+      ]);
+      expect(size).toEqual([1600, 900]);
+      expect(await zoom.jsonValue()).toEqual(size);
+    });
+  });
+
   test('el rótulo espera centrado a la escena y un fallo recupera la lista', async ({ page }) => {
     await page.setViewportSize({ width: 1918, height: 959 });
     const scene = page.waitForRequest('**/spiral-scene*.js');

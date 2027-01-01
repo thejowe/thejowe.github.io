@@ -6,6 +6,7 @@
 
 ## 2026-12-31 · Entrada de la portada
 
+- [x] El zoom mantiene la resolución de la portada desde el primer fotograma.
 - [x] El [rótulo de cristal](todo/visual.md) se ilumina mientras carga la espiral y crece hasta su posición inicial. La [lista accesible](todo/calidad.md) sigue disponible si falla la carga o se prefiere reducir el movimiento.
 
 ## 2026-12-31 · SecondThought en el portfolio
